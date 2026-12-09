@@ -297,3 +297,15 @@ header .input { min-height: 40px; border-radius: 14px; background: rgb(255 255 2
  .epp-reference-theme .epp-hero-book i{font-size:4px;padding:1px 3px}
  .epp-reference-theme .epp-hero-book small{font-size:4px}
 }
+
+.epp-reference-theme .admin-panel{background:#fff!important;border:1px solid #dbe5f7!important;color:#173365!important;box-shadow:0 2px 8px rgba(36,75,154,.08)}
+.epp-reference-theme .admin-input{background:#f5f8ff!important;color:#173365!important;border:1px solid #c8d7ef!important}
+.epp-reference-theme .epp-listing h1,.epp-reference-theme .epp-content-listing h1{color:#123c89}
+.epp-reference-theme .epp-listing .text-gold,.epp-reference-theme .epp-content-listing .text-gold{color:#245bd8}
+.epp-reference-theme .epp-listing .card,.epp-reference-theme .epp-content-listing .card{background:#fff!important;border:1px solid #dbe5f7!important;box-shadow:0 2px 8px rgba(36,75,154,.08)}
+.epp-reference-theme .epp-listing .exam-cover{background:linear-gradient(145deg,#eef4ff,#e0eaff)!important}
+.epp-reference-theme .epp-listing .exam-meta h3,.epp-reference-theme .epp-content-listing h2{color:#173365}
+.epp-reference-theme .epp-listing .exam-meta p,.epp-reference-theme .epp-content-listing p{color:#63789b}
+.epp-reference-theme .epp-listing .btn-blue,.epp-reference-theme .epp-content-listing .btn-blue{background:#2865e8;color:#fff}
+.epp-reference-theme .epp-content-listing .border-white\/10{border-color:#dbe5f7}
+.epp-reference-theme .epp-content-listing .admin-panel{background:#fff}
