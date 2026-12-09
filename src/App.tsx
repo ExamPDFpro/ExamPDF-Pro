@@ -7,6 +7,7 @@ import CartPage from "./CartPage";
 import { loadSaved, storeSaved } from "./lib/savedForLater";
 import HeroBooks from "./HeroBooks";
 import HeroSlideshow from "./HeroSlideshow";
+import { WbcsCampaignSlide, PdfBookCampaignSlide } from "./HeroCampaignSlides";
 import { tilt, untilt } from "./lib/fx";
 import BookCover from "./BookCover";
 import { Auth, Account } from "./Account";
@@ -184,11 +185,8 @@ export default function App() {
 
       {routeSearch ? <StoreListing sectionKey="" initialSearch={decodeURIComponent(routeSearch)} onOpen={slug=>{window.location.hash="#/pdf/"+encodeURIComponent(slug);window.location.reload();}} onAdd={p=>add({id:p.id,title:p.title,slug:p.slug,selling_price:p.price,original_price:p.original_price,cover_url:p.cover_url,is_demo:p.is_demo} as Product)} onBuy={p=>buy({id:p.id,title:p.title,slug:p.slug,selling_price:p.price,original_price:p.original_price,cover_url:p.cover_url,is_demo:p.is_demo} as Product)}/> : routeContent ? <ContentListing typeKey={decodeURIComponent(routeContent)}/> : routeSection ? <StoreListing sectionKey={decodeURIComponent(routeSection)} onOpen={slug=>{window.location.hash="#/pdf/"+encodeURIComponent(slug);window.location.reload();}} onAdd={p=>add({id:p.id,title:p.title,slug:p.slug,selling_price:p.price,original_price:p.original_price,cover_url:p.cover_url,is_demo:p.is_demo} as Product)} onBuy={p=>buy({id:p.id,title:p.title,slug:p.slug,selling_price:p.price,original_price:p.original_price,cover_url:p.cover_url,is_demo:p.is_demo} as Product)}/> : routeSlug ? (loaded ? <><PdfPage p={routePdf} category={routePdf ? (() => { const c = displayCats.find((x) => x.id === routePdf.category_id); return c ? cn(c) : undefined; })() : undefined} owned={!!routePdf && owned.includes(routePdf.id)} brand={site.brand?.title || "ExamPDF Pro"} onBuy={() => routePdf && buy(routePdf)} onAdd={() => routePdf && add(routePdf)} onDownload={() => routePdf && download(routePdf)} onPreview={() => routePdf && setModal({ t: "preview", p: routePdf })} />{routePdf&&<ProductRecommendations categorySlug={displayCats.find((x)=>x.id===routePdf.category_id)?.slug} currentId={routePdf.id}/>}</> : <p className="py-16 text-center text-white/60">{t("common.loading")}</p>) : <>
       <HeroSlideshow
-        defaultHero={<section className="exam-hero epp-hero bg-cover bg-center px-4 py-8 md:py-12" hidden={site.hero?.hidden === true} style={{ backgroundImage: site.hero?.image_url ? `linear-gradient(110deg,rgba(230,241,255,.94),rgba(230,241,255,.42)),url(${site.hero.image_url})` : "linear-gradient(110deg,#d9eaff 0%,#eef6ff 55%,#cce5ff 100%)" }}>
-          <div className={"mx-auto grid max-w-[1100px] items-center gap-2 " + (site.hero?.hide_book === true ? "" : "md:grid-cols-[1.1fr_.9fr]")}><div><h1 className="exam-hero-title mx-auto max-w-2xl text-3xl font-black md:mx-0 md:text-[52px]">{(() => { const title = heroT.title, hi = heroT.highlight; const at = title.indexOf(hi); return at < 0 ? title : <>{title.slice(0,at)}<em>{hi}</em>{title.slice(at+hi.length)}</>; })()}</h1>
-          <p className="mx-auto mt-3 max-w-xl text-[15px] leading-7 text-white/70 md:mx-0 md:text-[17px]">{heroT.text}</p>{site.hero?.button_text ? <a href={site.hero.button_link || "#secs"} className="btn-gold mt-5 inline-block">{dyn("hero.button", site.hero.button_text, "hero.button")}</a> : <button className="btn-gold mt-5" onClick={() => document.getElementById("secs")?.scrollIntoView({ behavior: "smooth" })}>Start Preparation</button>}</div>{site.hero?.hide_book !== true && <HeroBooks brand={site.brand?.title || "ExamPDF Pro"} book={site.book} />}</div>
-        </section>}
-        pdfBookHero={<section className="exam-hero epp-hero"><div className="mx-auto flex max-w-[1100px] justify-center"><HeroBooks brand={site.brand?.title || "ExamPDF Pro"} book={site.book}/></div></section>}
+        defaultHero={<WbcsCampaignSlide/>}
+        pdfBookHero={<PdfBookCampaignSlide book={site.book}/>}
       />
 
       <div className="epp-trust mx-auto flex max-w-[1100px] flex-wrap justify-center gap-2 px-4 pt-2">{(site.trust?.items || ["100% Exam Focused","Updated Content","Instant Download","Affordable Price"]).map((x: string, i: number) => [x, i] as const).filter(([x]) => x).map(([x, i]) => <span key={i}>{dyn("trust." + i, x, ("trust." + (i + 1)) as Key)}</span>)}</div>

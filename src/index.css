@@ -54,7 +54,7 @@ body::after { width: 320px; height: 320px; background: rgb(var(--c-gold)); opaci
 .b3d-sp { position: absolute; left: -6px; top: 0; width: 10px; height: 100%; background: linear-gradient(90deg, #b8892a, rgb(var(--c-gold)), #b8892a); transform: translateZ(10px); border-radius: 3px; }
 .b3d-fl { position: absolute; font-size: 12px; font-weight: 800; border-radius: 12px; padding: 8px 12px; background: rgb(255 255 255 / .07); border: 1px solid rgb(var(--c-gold) / .32); backdrop-filter: blur(6px); animation: b3d-bob 5s ease-in-out infinite; box-shadow: 0 12px 24px rgb(0 0 0 / .35); }
 .b3d-fl.a { left: 2%; top: 18%; transform: translateZ(80px); } .b3d-fl.b { right: 2%; top: 30%; transform: translateZ(110px); animation-delay: -2s; } .b3d-fl.c { left: 10%; bottom: 12%; transform: translateZ(60px); animation-delay: -3s; }
-@media (max-width: 520px) { .b3d-wrap { scale: .78; } .b3d-fl { display: none; } }
+@media (max-width: 520px) { .b3d-wrap { scale: .68; } .b3d-wrap.open { transform: translateX(24px); } .b3d-fl { display: none; } }
 @media (prefers-reduced-motion: reduce) { body::before, body::after, .b3d-book, .b3d-fl { animation: none; } .b3d-lf, .b3d-wrap, .b3d-scene { transition: none; } }
 
 
