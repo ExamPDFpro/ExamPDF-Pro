@@ -3,7 +3,7 @@ import type { Product } from './lib/supabase';
 import ShareButton from './ShareButton';
 import { useT } from './i18n';
 const pct = (p: Product) => (p.original_price > 0 ? Math.round(100 * (1 - p.selling_price / p.original_price)) : 0);
-// Public page of one PDF (opened from a shared link). Shows only title, cover, price and description.
+// Public page of one PDF (opened from a shared link). Shows title, metadata, cover, price and description.
 export default function PdfPage({ p, category, owned, brand, onBuy, onAdd, onDownload, onPreview }: { p?: Product; category?: string; owned: boolean; brand: string; onBuy: () => void; onAdd: () => void; onDownload: () => void; onPreview: () => void }) {
   const t = useT();
   const back = <a href="./#" onClick={(e) => { e.preventDefault(); history.replaceState(null, '', location.pathname + location.search); location.reload(); }} className="mb-4 inline-block text-sm text-gold hover:underline">{t('pdf.back')}</a>;
@@ -19,6 +19,7 @@ export default function PdfPage({ p, category, owned, brand, onBuy, onAdd, onDow
       <div>
         {category && <div className="text-xs font-semibold uppercase tracking-wider text-gold">{category}</div>}
         <h1 className="mt-1 text-2xl font-black leading-tight md:text-3xl">{p.title}<ShareButton p={p} brand={brand} /></h1>
+        <div className="mt-2 flex flex-wrap gap-2 text-[11px] text-white/65">{[p.format || 'PDF eBook',p.language,p.edition,p.exam_name,p.publisher].filter(Boolean).map((v,i)=><span key={i} className="rounded-full border border-white/15 px-2 py-1">{v}</span>)}{p.published_on&&<span className="rounded-full border border-white/15 px-2 py-1">Published {new Date(p.published_on+'T00:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'})}</span>}</div>
         <div className="mt-3 flex flex-wrap items-center gap-2"><b className="text-3xl font-black text-gold">₹{p.selling_price}</b>{pct(p) > 0 && <><s className="text-sm text-white/50">₹{p.original_price}</s><span className="rounded bg-gold px-2 py-0.5 text-xs font-extrabold text-navy">{t('card.off', { n: pct(p) })}</span></>}</div>
         {pct(p) > 0 && <div className="mt-1 text-xs font-medium text-[#8be0a4]">{t('card.save', { n: p.original_price - p.selling_price })}</div>}
         <div className="mt-5 grid max-w-md grid-cols-2 gap-3"><button onClick={owned ? onDownload : onBuy} className="btn-gold">{owned ? t('prev.download') : t('prev.buy')}</button><button onClick={onAdd} className="btn-blue"><ShoppingCart className="mr-1 inline h-4 w-4" />{t('prev.add')}</button></div>
