@@ -5,7 +5,7 @@ import Preview from "./Preview";
 import Checkout from "./Checkout";
 import CartPage from "./CartPage";
 import { loadSaved, storeSaved } from "./lib/savedForLater";
-import Hero3D from "./Hero3D";
+import HeroBooks from "./HeroBooks";
 import HeroSlideshow from "./HeroSlideshow";
 import { tilt, untilt } from "./lib/fx";
 import BookCover from "./BookCover";
@@ -91,11 +91,11 @@ export default function App() {
     if (b.favicon_url) { let l = document.querySelector("link[rel='icon']") as HTMLLinkElement | null; if (!l) { l = document.createElement("link"); l.rel = "icon"; document.head.appendChild(l); } l.href = b.favicon_url; }
   }, [site]);
   // Add to Cart opens the full-screen Cart page straight away (no sticky bar on browsing pages).
-  const add = (p: Product) => { if (owned.includes(p.id)) return say(t("cart.owned")); if (!cart.includes(p.id)) { setCart([...cart, p.id]); setSavedIds((s) => s.filter((x) => x !== p.id)); } setModal({ t: "cart" }); };
+  const add = (p: Product) => { if (p.is_demo) return say("এটি Demo Preview — আসল PDF আপলোড না হওয়া পর্যন্ত কেনা যাবে না।"); if (owned.includes(p.id)) return say(t("cart.owned")); if (!cart.includes(p.id)) { setCart([...cart, p.id]); setSavedIds((s) => s.filter((x) => x !== p.id)); } setModal({ t: "cart" }); };
   const saveLater = (id: string) => { setCart((c) => c.filter((x) => x !== id)); setSavedIds((s) => (s.includes(id) ? s : [...s, id])); };
   const restoreSaved = (id: string) => { setSavedIds((s) => s.filter((x) => x !== id)); if (owned.includes(id)) return say(t("cart.owned")); setCart((c) => (c.includes(id) ? c : [...c, id])); };
   const download = async (p: Product) => { const { data, error } = await supabase.functions.invoke("download-pdf", { body: { product_id: p.id } }); if (error || !data?.url) return say((await fnErr(error, data)) || t("dl.failed")); window.location.href = data.url; };
-  const buy = (p: Product) => setModal(user ? { t: "checkout", p } : { t: "auth", p });
+  const buy = (p: Product) => { if (p.is_demo) return say("এটি Demo Preview — আসল PDF আপলোড না হওয়া পর্যন্ত কেনা যাবে না।"); setModal(user ? { t: "checkout", p } : { t: "auth", p }); };
   const prods = useMemo(() => products.map((p) => ({ ...p, ...locItem(p as any, ["title", "description"]) }) as Product), [products, lang]);
   const cartItems = cart.map((id) => prods.find((p) => p.id === id)).filter(Boolean) as Product[];
   const cn = (c: any) => dyn("cat." + c.id, c.name);
@@ -129,24 +129,25 @@ export default function App() {
   const Card = (p: Product) => {
     const category = (() => { const c = displayCats.find((x) => x.id === p.category_id); return c ? cn(c) : t("card.cat"); })();
     const hue = [218, 258, 188, 28, 342, 46, 202, 278][Math.abs((p.title || "PDF").split("").reduce((a, c) => a + c.charCodeAt(0), 0)) % 8];
-    return <button key={p.id} onClick={() => setModal({ t: "preview", p })} onPointerMove={tilt} onPointerLeave={untilt} className="card exam-card group overflow-hidden text-left transition-transform duration-150">
-      <div className="exam-cover bk-on relative aspect-[3/4] overflow-hidden" style={{ ["--bh" as any]: hue, background: `linear-gradient(155deg,hsl(${hue} 70% 42%),hsl(${hue} 65% 15%))` }}>
-        <BookCover title={p.title} category={category} hue={hue} url={p.cover_url} ready={t("card.ready")} />
-        <span className="absolute right-2 top-2 z-[2] rounded-md bg-gold px-2 py-0.5 text-[10px] font-black text-navy">{t("card.pdf")}</span>
-        {T.likes_enabled !== false && <span role="button" tabIndex={0} aria-label={t("card.love")} onClick={(e) => { e.stopPropagation(); toggleLike(p.id); }} onKeyDown={(e) => { if (e.key === "Enter") { e.stopPropagation(); toggleLike(p.id); } }} className="absolute right-2 top-9 z-[3] flex cursor-pointer items-center gap-1 rounded-full bg-black/45 px-2 py-1 text-[11px] font-bold text-white backdrop-blur"><Heart size={13} className={myLikes.includes(p.id) ? "fill-red-500 text-red-500" : "text-white"} />{likes[p.id] || 0}</span>}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 to-transparent" />
-      </div>
-      <div className="exam-meta"><h3 className="line-clamp-2 min-h-[38px] text-[13px] font-semibold leading-5 sm:text-sm">{p.title}</h3>
-        {(p as any).rating ? <p className="mt-1 text-[11px] text-amber-300">★ {(p as any).rating} ({(p as any).rating_count||0})</p> : <p className="mt-1 text-[11px] text-white/40">☆ No reviews yet</p>}
-        <div className="mt-1.5 flex flex-wrap items-center gap-1.5"><span className="text-lg font-black text-gold">₹{p.selling_price}</span>
-          {pct(p) > 0 && <><s className="text-xs text-white/50">₹{p.original_price}</s><span className="rounded bg-gold px-1.5 py-0.5 text-[10px] font-extrabold text-navy">{t("card.off", { n: pct(p) })}</span></>}</div>
-        {pct(p) > 0 && <div className="mt-1 text-[11px] font-medium text-[#8be0a4]">{t("card.save", { n: p.original_price - p.selling_price })}</div>}
-        <span className="btn-gold mt-3 block w-full text-center text-xs">View Details / Buy</span>
-      </div>
-    </button>;
+    return <article key={p.id} onPointerMove={tilt} onPointerLeave={untilt} className="card exam-card group overflow-hidden text-left transition-transform duration-150">
+      <button type="button" onClick={() => { if (p.slug) { window.location.hash = "#/pdf/" + encodeURIComponent(p.slug); window.location.reload(); } else setModal({ t: "preview", p }); }} className="block w-full text-left">
+        <div className="exam-cover bk-on relative aspect-[3/4] overflow-hidden" style={{ ["--bh" as any]: hue, background: `linear-gradient(155deg,hsl(${hue} 70% 42%),hsl(${hue} 65% 15%))` }}>
+          <BookCover title={p.title} category={category} hue={hue} url={p.cover_url} ready={t("card.ready")} />
+          <span className="absolute right-2 top-2 z-[2] rounded-md bg-amber-300 px-2 py-0.5 text-[10px] font-black text-blue-950">{t("card.pdf")}</span>
+          {T.likes_enabled !== false && <span role="button" tabIndex={0} aria-label={t("card.love")} onClick={(e) => { e.stopPropagation(); toggleLike(p.id); }} onKeyDown={(e) => { if (e.key === "Enter") { e.stopPropagation(); toggleLike(p.id); } }} className="absolute right-2 top-9 z-[3] flex cursor-pointer items-center gap-1 rounded-full bg-white/90 px-2 py-1 text-[11px] font-bold text-blue-900"><Heart size={13} className={myLikes.includes(p.id) ? "fill-red-500 text-red-500" : "text-blue-700"} />{likes[p.id] || 0}</span>}
+        </div>
+        <div className="exam-meta"><h3 className="line-clamp-2 min-h-[38px] text-[13px] font-semibold leading-5 sm:text-sm">{p.title}</h3>
+          <p className="mt-1 text-[10px] font-medium text-blue-700">PDF Download Now!</p>
+          {(p as any).rating ? <p className="mt-1 text-[11px] text-amber-500">★ {(p as any).rating} ({(p as any).rating_count||0})</p> : <p className="mt-1 text-[11px] text-slate-400">☆ No reviews yet</p>}
+          <div className="mt-1.5 flex flex-wrap items-center gap-1.5"><span className="text-lg font-black text-blue-900">₹{p.selling_price}</span>
+            {pct(p) > 0 && <><s className="text-xs text-slate-400">₹{p.original_price}</s><span className="rounded bg-amber-300 px-1.5 py-0.5 text-[10px] font-extrabold text-blue-950">{t("card.off", { n: pct(p) })}</span></>}</div>
+        </div>
+      </button>
+      <div className="exam-actions grid grid-cols-2 gap-2 px-2 pb-3"><button type="button" className="btn-outline" onClick={() => add(p)} disabled={!!p.is_demo}>{p.is_demo ? "DEMO" : "ADD"}</button><button type="button" className="btn-primary" onClick={() => buy(p)} disabled={!!p.is_demo}>{p.is_demo ? "PREVIEW" : "BUY"}</button></div>
+    </article>;
   };
   const Sec = (title: string, list: Product[], desc?: string, sectionKey?: string) => list.length ? (
-    <section key={sectionKey||title} className="mx-auto max-w-[1100px] px-4 py-6"><div className="mb-4 flex items-center justify-between gap-3"><h2 className="exam-section-title text-xl font-black">{title}</h2>{sectionKey&&<button className="text-xs font-bold text-gold" onClick={()=>{window.location.hash="#/section/"+sectionKey;window.location.reload();}}>View All →</button>}</div>{desc && <p className="-mt-2 mb-4 text-sm text-white/60">{desc}</p>}<div className="grid grid-cols-2 gap-4 md:grid-cols-4 [perspective:1100px]">{list.map(Card)}</div></section>) : null;
+    <section key={sectionKey||title} className={"home-product-section mx-auto max-w-[1100px] px-4 py-4 section-"+(sectionKey||"standard")}><div className="section-heading mb-3 flex items-center justify-between gap-3"><div className="min-w-0"><h2 className="exam-section-title text-base font-extrabold md:text-lg">{title}</h2>{desc && <p className="mt-0.5 text-xs text-slate-500">{desc}</p>}</div>{sectionKey&&<button className="text-xs font-bold text-blue-700" onClick={()=>{window.location.hash="#/section/"+sectionKey;window.location.reload();}}>View All →</button>}</div><div className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-5 [perspective:1100px]">{list.map(Card)}</div></section>) : null;
 
   const cfg = site.sections || {};
   const S = (id: string, tkey: Key, list: Product[]) => Sec(dyn("sec." + id, cfg.titles?.[id] || en[tkey], tkey), cfg.limits?.[id] ? list.slice(0, cfg.limits[id]) : list, cfg.descs?.[id] ? dyn("secdesc." + id, cfg.descs[id]) : undefined, ({best:"best_selling",featured:"featured",latest:"latest",offers:"offers"} as any)[id]);
@@ -165,33 +166,35 @@ export default function App() {
       void supabase.rpc('track_visit',{p_vid:vid,p_sid:sid,p_path:window.location.pathname,p_ref:document.referrer||null,p_device:device,p_product:routePdf?.id||null});
     } catch { /* visitor tracking must never interrupt shopping */ }
   }, [routeSlug,routePdf?.id]);
-  const heroT = dynGroup("hero", { title: { v: site.hero?.title || en["hero.title"], tkey: "hero.title" }, highlight: { v: site.hero?.highlight || en["hero.highlight"], tkey: "hero.highlight" }, text: { v: site.hero?.text || en["hero.text"], tkey: "hero.text" } });
+  const heroT = dynGroup("hero", { title: { v: site.hero?.title || "India’s Exam Preparation Hub for West Bengal", tkey: "hero.title" }, highlight: { v: site.hero?.highlight || "West Bengal", tkey: "hero.highlight" }, text: { v: site.hero?.text || "PDF Books, Mock Tests, Question Banks and Previous Year Papers — all in one place.", tkey: "hero.text" } });
   return (
-    <div className="min-h-screen">
+    <div className="epp-reference-theme min-h-screen">
       <NoticeBar notice={site.notice} />
-      <header className="sticky top-0 z-30 border-b border-gold/30 bg-navy/95 backdrop-blur">
+      <header className="epp-header sticky top-0 z-30">
         <div className="mx-auto flex max-w-[1100px] items-center gap-3 px-4 py-2.5">
-          <div className="shrink-0">{site.brand?.logo_url && <img src={site.brand.logo_url} alt="Logo" className="mb-0.5 h-7" />}<div className="text-lg font-extrabold text-gold">{site.brand?.title || "ExamPDF Pro"}</div><div className="hidden text-[11px] text-white/60 sm:block">{dyn("brand.tagline", site.brand?.tagline || en["brand.tagline"], "brand.tagline")}</div></div>
+          <div className="shrink-0"><div className="flex items-center gap-1">{site.brand?.logo_url && <img src={site.brand.logo_url} alt="Logo" className="mb-0.5 h-7" />}<div className="text-lg font-extrabold text-blue-900">{site.brand?.title || "ExamPDF Pro"}</div></div><div className="hidden text-[10px] text-blue-700 sm:block">{dyn("brand.tagline", site.brand?.tagline || en["brand.tagline"], "brand.tagline")}</div></div>
           {site.header?.show_search !== false ? <div className="relative flex-1"><Search className="absolute left-3 top-2.5 h-4 w-4 text-white/50" /><input className="input pl-9" placeholder={dyn("hdr.search", T.search_placeholder, "hdr.search")} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&q.trim()){window.location.hash="#/search/"+encodeURIComponent(q.trim());window.location.reload();}}} /></div> : <div className="flex-1" />}
           {site.header?.show_cart !== false && <button aria-label={t("hdr.cart")} onClick={() => setModal({ t: "cart" })} className="relative p-2"><ShoppingCart />{cart.length > 0 && <span className="absolute -right-0.5 -top-0.5 rounded-full bg-gold px-1.5 text-xs font-bold text-navy">{cart.length}</span>}</button>}
           {site.header?.show_account !== false && <button aria-label={t("hdr.account")} onClick={() => setModal({ t: user ? "account" : "auth" })} className="p-2"><User /></button>}
         </div>
+        <nav className="epp-nav mx-auto flex max-w-[1100px] items-center gap-1 overflow-x-auto px-4 pb-2 text-xs font-semibold">
+          {["Home","WBCS","WBPSC","WB Police","Kolkata Police","SSC","Railway","Banking","Mock Test","More"].map((label,i)=><button key={label} type="button" onClick={()=>{if(i===0){setCat(null);setQ("");window.scrollTo({top:0,behavior:"smooth"});}else{const c=displayCats.find((x:any)=>String(x.name).toLowerCase().includes(label.toLowerCase()));if(c)setCat(c.id);else document.getElementById("secs")?.scrollIntoView({behavior:"smooth"});}}}>{label}</button>)}
+        </nav>
       </header>
 
-      {routeSearch ? <StoreListing sectionKey="" initialSearch={decodeURIComponent(routeSearch)} onOpen={slug=>{window.location.hash="#/pdf/"+encodeURIComponent(slug);window.location.reload();}}/> : routeContent ? <ContentListing typeKey={decodeURIComponent(routeContent)}/> : routeSection ? <StoreListing sectionKey={decodeURIComponent(routeSection)} onOpen={slug=>{window.location.hash="#/pdf/"+encodeURIComponent(slug);window.location.reload();}}/> : routeSlug ? (loaded ? <><PdfPage p={routePdf} category={routePdf ? (() => { const c = displayCats.find((x) => x.id === routePdf.category_id); return c ? cn(c) : undefined; })() : undefined} owned={!!routePdf && owned.includes(routePdf.id)} brand={site.brand?.title || "ExamPDF Pro"} onBuy={() => routePdf && buy(routePdf)} onAdd={() => routePdf && add(routePdf)} onDownload={() => routePdf && download(routePdf)} onPreview={() => routePdf && setModal({ t: "preview", p: routePdf })} />{routePdf&&<ProductRecommendations categorySlug={displayCats.find((x)=>x.id===routePdf.category_id)?.slug} currentId={routePdf.id}/>}</> : <p className="py-16 text-center text-white/60">{t("common.loading")}</p>) : <>
+      {routeSearch ? <StoreListing sectionKey="" initialSearch={decodeURIComponent(routeSearch)} onOpen={slug=>{window.location.hash="#/pdf/"+encodeURIComponent(slug);window.location.reload();}} onAdd={p=>add({id:p.id,title:p.title,slug:p.slug,selling_price:p.price,original_price:p.original_price,cover_url:p.cover_url,is_demo:p.is_demo} as Product)} onBuy={p=>buy({id:p.id,title:p.title,slug:p.slug,selling_price:p.price,original_price:p.original_price,cover_url:p.cover_url,is_demo:p.is_demo} as Product)}/> : routeContent ? <ContentListing typeKey={decodeURIComponent(routeContent)}/> : routeSection ? <StoreListing sectionKey={decodeURIComponent(routeSection)} onOpen={slug=>{window.location.hash="#/pdf/"+encodeURIComponent(slug);window.location.reload();}} onAdd={p=>add({id:p.id,title:p.title,slug:p.slug,selling_price:p.price,original_price:p.original_price,cover_url:p.cover_url,is_demo:p.is_demo} as Product)} onBuy={p=>buy({id:p.id,title:p.title,slug:p.slug,selling_price:p.price,original_price:p.original_price,cover_url:p.cover_url,is_demo:p.is_demo} as Product)}/> : routeSlug ? (loaded ? <><PdfPage p={routePdf} category={routePdf ? (() => { const c = displayCats.find((x) => x.id === routePdf.category_id); return c ? cn(c) : undefined; })() : undefined} owned={!!routePdf && owned.includes(routePdf.id)} brand={site.brand?.title || "ExamPDF Pro"} onBuy={() => routePdf && buy(routePdf)} onAdd={() => routePdf && add(routePdf)} onDownload={() => routePdf && download(routePdf)} onPreview={() => routePdf && setModal({ t: "preview", p: routePdf })} />{routePdf&&<ProductRecommendations categorySlug={displayCats.find((x)=>x.id===routePdf.category_id)?.slug} currentId={routePdf.id}/>}</> : <p className="py-16 text-center text-white/60">{t("common.loading")}</p>) : <>
       <HeroSlideshow
-        defaultHero={<section className="exam-hero bg-gradient-to-br from-royal/40 via-navy to-navy bg-cover bg-center px-4 py-8 md:py-12" hidden={site.hero?.hidden === true} style={site.hero?.image_url ? { backgroundImage: `linear-gradient(rgba(10,22,51,.65),rgba(10,22,51,.8)),url(${site.hero.image_url})` } : undefined}>
+        defaultHero={<section className="exam-hero epp-hero bg-cover bg-center px-4 py-8 md:py-12" hidden={site.hero?.hidden === true} style={{ backgroundImage: site.hero?.image_url ? `linear-gradient(110deg,rgba(230,241,255,.94),rgba(230,241,255,.42)),url(${site.hero.image_url})` : "linear-gradient(110deg,#d9eaff 0%,#eef6ff 55%,#cce5ff 100%)" }}>
           <div className={"mx-auto grid max-w-[1100px] items-center gap-2 " + (site.hero?.hide_book === true ? "" : "md:grid-cols-[1.1fr_.9fr]")}><div><h1 className="exam-hero-title mx-auto max-w-2xl text-3xl font-black md:mx-0 md:text-[52px]">{(() => { const title = heroT.title, hi = heroT.highlight; const at = title.indexOf(hi); return at < 0 ? title : <>{title.slice(0,at)}<em>{hi}</em>{title.slice(at+hi.length)}</>; })()}</h1>
-          <p className="mx-auto mt-3 max-w-xl text-[15px] leading-7 text-white/70 md:mx-0 md:text-[17px]">{heroT.text}</p>{site.hero?.button_text ? <a href={site.hero.button_link || "#secs"} className="btn-gold mt-5 inline-block">{dyn("hero.button", site.hero.button_text, "hero.button")}</a> : <button className="btn-gold mt-5" onClick={() => document.getElementById("secs")?.scrollIntoView({ behavior: "smooth" })}>{t("hero.button")}</button>}</div>{site.hero?.hide_book !== true && <Hero3D title={site.brand?.title || "ExamPDF Pro"} book={site.book} />}</div>
+          <p className="mx-auto mt-3 max-w-xl text-[15px] leading-7 text-white/70 md:mx-0 md:text-[17px]">{heroT.text}</p>{site.hero?.button_text ? <a href={site.hero.button_link || "#secs"} className="btn-gold mt-5 inline-block">{dyn("hero.button", site.hero.button_text, "hero.button")}</a> : <button className="btn-gold mt-5" onClick={() => document.getElementById("secs")?.scrollIntoView({ behavior: "smooth" })}>Start Preparation</button>}</div>{site.hero?.hide_book !== true && <HeroBooks brand={site.brand?.title || "ExamPDF Pro"} book={site.book} />}</div>
         </section>}
-        pdfBookHero={<section className="exam-hero bg-gradient-to-br from-royal/40 via-navy to-navy px-4 py-8 md:py-12"><div className="mx-auto flex max-w-[1100px] justify-center"><Hero3D title={site.brand?.title || "ExamPDF Pro"} book={site.book}/></div></section>}
+        pdfBookHero={<section className="exam-hero epp-hero"><div className="mx-auto flex max-w-[1100px] justify-center"><HeroBooks brand={site.brand?.title || "ExamPDF Pro"} book={site.book}/></div></section>}
       />
 
-      <div className="mx-auto flex max-w-[1100px] flex-wrap justify-center gap-2 px-4 pt-2">{(site.trust?.items || [en["trust.1"], en["trust.2"], en["trust.3"]]).map((x: string, i: number) => [x, i] as const).filter(([x]) => x).map(([x, i]) => <span key={i} className="rounded-full border border-gold/30 bg-white/5 px-3 py-1.5 text-xs text-white/70 sm:text-sm">{dyn("trust." + i, x, ("trust." + (i + 1)) as Key)}</span>)}</div>
-      <section id="secs" className="mx-auto max-w-[1100px] px-4 pt-6"><h2 className="exam-section-title mb-3 text-xl font-black">{dyn("sec.popular", T.popular_title, "sec.popular")}</h2>
+      <div className="epp-trust mx-auto flex max-w-[1100px] flex-wrap justify-center gap-2 px-4 pt-2">{(site.trust?.items || ["100% Exam Focused","Updated Content","Instant Download","Affordable Price"]).map((x: string, i: number) => [x, i] as const).filter(([x]) => x).map(([x, i]) => <span key={i}>{dyn("trust." + i, x, ("trust." + (i + 1)) as Key)}</span>)}</div>
+      <section id="secs" className="epp-popular mx-auto max-w-[1100px] px-4 pt-5"><h2 className="exam-section-title mb-3 text-base font-extrabold">{dyn("sec.popular", T.popular_title, "sec.popular")}</h2>
         <div className="flex flex-wrap gap-2 pb-2">
-          <button onClick={() => setCat(null)} className={!cat ? "btn-gold shrink-0" : "btn-blue shrink-0"}>{t("sec.all")}</button>
-          {displayCats.map((c) => <button key={c.id} onClick={() => setCat(c.id)} className={cat === c.id ? "btn-gold shrink-0" : "btn-blue shrink-0"}>{c.image_url && <img src={c.image_url} alt="" className="mr-1.5 inline h-5 w-5 rounded-full object-cover" />}{cn(c)}</button>)}
+          {displayCats.slice(0,8).map((c) => <button key={c.id} onClick={() => setCat(cat===c.id?null:c.id)} className={cat === c.id ? "btn-gold shrink-0" : "btn-blue shrink-0"}>{c.image_url && <img src={c.image_url} alt="" className="mr-1.5 inline h-5 w-5 rounded-full object-cover" />}{cn(c)}</button>)}
         </div></section>
 
       {filtering ? (shown.length ? Sec(t("sec.results"), shown) : <p className="py-10 text-center text-white/60">{t("sec.nothing")}</p>) : <>

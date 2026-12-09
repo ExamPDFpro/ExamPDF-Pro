@@ -102,3 +102,198 @@ header .input { min-height: 40px; border-radius: 14px; background: rgb(255 255 2
 #secs > div { scrollbar-width: thin; }
 #secs .btn-gold, #secs .btn-blue { padding: 7px 12px; }
 
+
+/* ExamPDF Pro reference homepage: faithful light-blue storefront skin from the supplied desktop/mobile previews. */
+.epp-reference-theme{min-height:100vh;background:#eef4ff;color:#142b58;font-family:Arial,Helvetica,sans-serif}
+.epp-reference-theme:before,.epp-reference-theme:after{display:none}
+.epp-reference-theme .epp-header{position:relative;background:#fff;border-bottom:1px solid #cbd9f4;box-shadow:0 2px 8px rgba(24,55,116,.08)}
+.epp-reference-theme .epp-header .input{min-height:38px;background:#f4f7ff;border:1px solid #c9d7f0;color:#142b58;border-radius:8px}
+.epp-reference-theme .epp-header svg{color:#244b9a}
+.epp-reference-theme .epp-header>div{padding-top:9px;padding-bottom:8px}
+.epp-reference-theme .epp-nav{min-height:32px;scrollbar-width:none}
+.epp-reference-theme .epp-nav button{flex:none;padding:6px 12px;border-radius:5px;color:#fff;background:#153b91;white-space:nowrap}
+.epp-reference-theme .epp-nav button:first-child{background:#245bd8}
+.epp-reference-theme .epp-nav button:hover{background:#3272ed}
+.epp-reference-theme .epp-hero{background:linear-gradient(110deg,#d9eaff 0%,#eef6ff 55%,#cce5ff 100%)!important;color:#102e69;min-height:245px;padding:26px 16px 20px;overflow:hidden}
+.epp-reference-theme .epp-hero .exam-hero-title{color:#123a83;font-size:clamp(30px,4vw,46px);font-weight:900;line-height:1.06;max-width:540px}
+.epp-reference-theme .epp-hero .exam-hero-title em{background:none;color:#e13e4e;-webkit-text-fill-color:#e13e4e}
+.epp-reference-theme .epp-hero p{color:#294775!important;font-size:14px;line-height:1.55;max-width:480px}
+.epp-reference-theme .epp-hero .btn-gold{background:#ffbd20;color:#132d65;border:1px solid #f0a900;border-radius:22px;padding:9px 18px;box-shadow:0 3px 7px #bd8a2440;font-weight:800}
+.epp-reference-theme .epp-hero .b3d-scene{height:235px}
+.epp-reference-theme .epp-hero .b3d-book{scale:.8}
+.epp-reference-theme .epp-trust{padding-top:8px;padding-bottom:6px}
+.epp-reference-theme .epp-trust span{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:18px;background:#fff;color:#17613c;padding:5px 10px;font-size:11px;font-weight:700;box-shadow:0 1px 4px #244b9a12}
+.epp-reference-theme .epp-popular{padding-top:10px}
+.epp-reference-theme .exam-section-title{background:none!important;color:#123c89!important;-webkit-text-fill-color:#123c89!important}
+.epp-reference-theme .epp-popular .exam-section-title{font-size:16px}
+.epp-reference-theme .epp-popular>div{display:flex;flex-wrap:wrap;gap:7px}
+.epp-reference-theme .epp-popular button{border:0;border-radius:18px;padding:6px 12px;background:#fff;color:#1b438c;font-size:11px;font-weight:700;box-shadow:0 1px 4px #274b8b18}
+.epp-reference-theme .epp-popular button:first-child,.epp-reference-theme .epp-popular button[aria-pressed=true]{background:#ffcf46;color:#17356f}
+.epp-reference-theme .home-product-section{padding-top:12px;padding-bottom:14px}
+.epp-reference-theme .section-heading{min-height:25px;align-items:center}
+.epp-reference-theme .section-heading h2{font-size:16px;font-weight:900}
+.epp-reference-theme .section-heading p{color:#65799d}
+.epp-reference-theme .section-heading>button{color:#245bd8;font-size:11px}
+.epp-reference-theme .home-product-section .grid{gap:9px}
+.epp-reference-theme .exam-card{background:#fff!important;border:1px solid #dbe5f7!important;border-radius:10px!important;box-shadow:0 2px 8px rgba(34,70,137,.09)!important;overflow:hidden}
+.epp-reference-theme .exam-cover.bk-on{margin:7px 7px 0;height:auto;aspect-ratio:3/3.45;border:0!important;border-radius:7px!important;background:linear-gradient(145deg,#f0f4ff,#e3ebfb)!important;box-shadow:none!important}
+.epp-reference-theme .bk{width:74%;aspect-ratio:3/4.15}
+.epp-reference-theme .bk-front{box-shadow:0 6px 13px rgba(10,30,75,.23)}
+.epp-reference-theme .exam-meta{padding:8px 9px 5px;transform:none}
+.epp-reference-theme .exam-meta h3{min-height:34px;color:#152d60;font-size:11px;line-height:1.35;font-weight:800}
+.epp-reference-theme .exam-meta p{color:#63769a}
+.epp-reference-theme .exam-meta .text-blue-700{color:#245bd8}
+.epp-reference-theme .exam-meta .text-blue-900{color:#12336f}
+.epp-reference-theme .exam-actions{padding:4px 8px 9px;gap:6px}
+.epp-reference-theme .btn-outline,.epp-reference-theme .btn-primary{border-radius:6px;padding:6px 4px;font-size:10px;font-weight:800}
+.epp-reference-theme .btn-outline{background:#fff;border:1px solid #b9c9e8;color:#245bd8}
+.epp-reference-theme .btn-primary{background:#2865e8;color:#fff;box-shadow:0 2px 4px #2355b333}
+.epp-reference-theme .section-offers .section-heading{background:linear-gradient(90deg,#7b21df,#b72de5);color:#fff;border-radius:8px;padding:10px 13px}
+.epp-reference-theme .section-offers .section-heading h2,.epp-reference-theme .section-offers .section-heading p{color:#fff!important}
+.epp-reference-theme .section-offers .section-heading>button{background:#fff;color:#6c25bd;padding:6px 12px;border-radius:15px}
+.epp-reference-theme .section-combo .section-heading{background:linear-gradient(90deg,#15934e,#64a916);color:#fff;border-radius:8px;padding:10px 13px}
+.epp-reference-theme .section-combo .section-heading h2,.epp-reference-theme .section-combo .section-heading p{color:#fff!important}
+.epp-reference-theme .section-combo .section-heading>button{background:#fff;color:#19723c;padding:6px 12px;border-radius:15px}
+.epp-reference-theme .section-mock_tests .section-heading{background:linear-gradient(90deg,#1d5be8,#277eea);color:#fff;border-radius:8px;padding:10px 13px}
+.epp-reference-theme .section-mock_tests .section-heading h2,.epp-reference-theme .section-mock_tests .section-heading p{color:#fff!important}
+.epp-reference-theme .section-question_bank .section-heading{background:linear-gradient(90deg,#168d49,#22a45b);color:#fff;border-radius:8px;padding:10px 13px}
+.epp-reference-theme .section-question_bank .section-heading h2,.epp-reference-theme .section-question_bank .section-heading p{color:#fff!important}
+.epp-reference-theme .section-previous_papers .section-heading{background:linear-gradient(90deg,#f46b0b,#ff8b14);color:#fff;border-radius:8px;padding:10px 13px}
+.epp-reference-theme .section-previous_papers .section-heading h2,.epp-reference-theme .section-previous_papers .section-heading p{color:#fff!important}
+.epp-reference-theme .section-syllabus .section-heading{background:linear-gradient(90deg,#6826df,#853be8);color:#fff;border-radius:8px;padding:10px 13px}
+.epp-reference-theme .section-syllabus .section-heading h2,.epp-reference-theme .section-syllabus .section-heading p{color:#fff!important}
+.epp-reference-theme .section-heading h2{color:#fff}
+.epp-reference-theme .section-heading>button{flex:none}
+.epp-reference-theme .text-white{color:#1c315d}
+.epp-reference-theme .text-white\/60,.epp-reference-theme .text-white\/70,.epp-reference-theme .text-white\/55,.epp-reference-theme .text-white\/50,.epp-reference-theme .text-white\/45{color:#64789d}
+.epp-reference-theme .bk-title,.epp-reference-theme .bk-cat,.epp-reference-theme .bk-ready,.epp-reference-theme .bk-brand{color:#fff}
+.epp-reference-theme .bk-ready{color:#ffdf83}
+.epp-reference-theme .exam-card .bg-black\/45{background:rgba(255,255,255,.92)}
+.epp-reference-theme #reviews{margin-top:16px;padding-top:32px;padding-bottom:32px;background:linear-gradient(180deg,#e9efff,#f6f8ff)}
+.epp-reference-theme #reviews .card{background:#fff!important;border:1px solid #dce5f5;box-shadow:0 2px 8px #244b9a10}
+.epp-reference-theme #reviews p{color:#344d7b}
+.epp-reference-theme #reviews .text-gold{color:#d99b11}
+.epp-reference-theme .site-footer{margin-top:0;background:#10265f;color:#dce7ff;border-top:0;padding-top:28px}
+.epp-reference-theme .site-footer .text-white\/50,.epp-reference-theme .site-footer .text-white\/60{color:#c1d0ef}
+.epp-reference-theme .site-footer .text-gold{color:#ffd66a}
+.epp-reference-theme .site-footer .input{background:#fff;color:#142b58}
+.epp-reference-theme .site-footer .border-white\/10{border-color:#ffffff30}
+.epp-reference-theme .card{background:#fff;border-color:#d9e3f5;color:#1b315e}
+.epp-reference-theme .input{background:#fff;color:#142b58;border-color:#c6d5ef}
+.epp-reference-theme .btn-gold{background:#ffca3d;color:#17336f;box-shadow:0 2px 4px #17336f22}
+.epp-reference-theme .btn-blue{background:#2d65df;color:#fff;box-shadow:0 2px 4px #17336f22}
+.epp-reference-theme .exam-hero .b3d-pg,.epp-reference-theme .exam-hero .b3d-base{color:#243b65}
+.epp-reference-theme .exam-hero .b3d-cv{color:#fff}
+.epp-reference-theme .content-home-section,.epp-reference-theme .content-home-card{background:#fff;border:1px solid #dbe5f6;border-radius:9px;color:#173365;box-shadow:0 2px 7px #244b9a0d}
+.epp-reference-theme .content-home-section h2{color:#123c89}
+.epp-reference-theme .content-home-card p{color:#62779b}
+@media(max-width:767px){
+ .epp-reference-theme .epp-header>div{gap:7px;padding:7px 10px}
+ .epp-reference-theme .epp-header .text-lg{font-size:15px}
+ .epp-reference-theme .epp-header .input{min-height:32px;padding-top:5px;padding-bottom:5px;font-size:11px}
+ .epp-reference-theme .epp-nav{gap:3px;padding-left:10px;padding-right:10px;padding-bottom:7px}
+ .epp-reference-theme .epp-nav button{padding:5px 9px;font-size:10px}
+ .epp-reference-theme .epp-hero{min-height:215px;padding:20px 13px 12px}
+ .epp-reference-theme .epp-hero .exam-hero-title{font-size:28px;max-width:290px}
+ .epp-reference-theme .epp-hero p{font-size:11px;line-height:1.45;max-width:280px;margin-top:7px}
+ .epp-reference-theme .epp-hero .b3d-scene{height:140px}
+ .epp-reference-theme .epp-hero .b3d-book{scale:.58}
+ .epp-reference-theme .epp-hero .btn-gold{margin-top:10px;padding:7px 13px;font-size:11px}
+ .epp-reference-theme .epp-trust{justify-content:flex-start;gap:5px;padding-left:10px;padding-right:10px}
+ .epp-reference-theme .epp-trust span{font-size:9px;padding:4px 7px}
+ .epp-reference-theme .epp-popular{padding-left:10px;padding-right:10px}
+ .epp-reference-theme .epp-popular button{padding:5px 9px;font-size:9px}
+ .epp-reference-theme .home-product-section{padding:9px 10px}
+ .epp-reference-theme .section-heading h2{font-size:13px}
+ .epp-reference-theme .home-product-section .grid{gap:7px}
+ .epp-reference-theme .exam-cover.bk-on{margin:5px 5px 0;aspect-ratio:3/3.55}
+ .epp-reference-theme .bk{width:76%}
+ .epp-reference-theme .exam-meta{padding:6px 7px 3px}
+ .epp-reference-theme .exam-meta h3{font-size:10px;min-height:29px;line-height:1.3}
+ .epp-reference-theme .exam-meta .text-lg{font-size:14px}
+ .epp-reference-theme .exam-actions{padding:3px 6px 7px;gap:5px}
+ .epp-reference-theme .btn-outline,.epp-reference-theme .btn-primary{padding:5px 2px;font-size:9px}
+}
+
+.epp-reference-theme .epp-hero .b3d-cv{background:linear-gradient(150deg,#1e55bc,#102d70);border-color:#ffcf45}
+.epp-reference-theme .epp-hero .b3d-base{background:#fff;color:#19376f;box-shadow:0 10px 24px #183b7740}
+.epp-reference-theme .epp-hero .b3d-pg{background:#fff;color:#243b65}
+.epp-reference-theme .epp-hero .b3d-pg h5{color:#123c89}
+.epp-reference-theme .epp-hero .b3d-ln{background:#d9e4f7}
+.epp-reference-theme .epp-hero .b3d-fl{background:#fff;color:#17356f;border:1px solid #d4e1f7;box-shadow:0 8px 18px #183b7720}
+.epp-reference-theme .content-home-section{padding-top:8px;padding-bottom:9px}
+.epp-reference-theme .content-home-section>div:first-child{border-radius:8px;padding:9px 12px;background:#1e5fe0;color:#fff}
+.epp-reference-theme .content-home-section>div:first-child h2{color:#fff}
+.epp-reference-theme .content-home-section>div:first-child p{color:#e5eeff}
+.epp-reference-theme .content-home-section>div:first-child button{color:#fff}
+.epp-reference-theme .content-home-card{min-height:62px}
+.epp-reference-theme .type-question_bank>div:first-child{background:#188a4b}
+.epp-reference-theme .type-previous_paper>div:first-child{background:#f26a0a}
+.epp-reference-theme .type-syllabus>div:first-child{background:#7028df}
+.epp-reference-theme .type-free_material>div:first-child{background:#188a4b}
+.epp-reference-theme .type-exam_update>div:first-child{background:#245bd8}
+.epp-reference-theme .type-blog>div:first-child{background:#334d7e}
+.epp-reference-theme .type-mock_test>div:first-child{background:#245bd8}
+.epp-reference-theme .type-mock_test .content-home-card,.epp-reference-theme .type-question_bank .content-home-card,.epp-reference-theme .type-previous_paper .content-home-card,.epp-reference-theme .type-syllabus .content-home-card{background:#fff}
+.epp-reference-theme .content-home-card h3{color:#18386f}
+.epp-reference-theme .exam-actions button:disabled{opacity:.65;cursor:not-allowed;background:#e9eef8;color:#7383a0;box-shadow:none}
+.epp-reference-theme .exam-card .bk-cat{color:#fff}
+.epp-reference-theme .site-footer .text-blue-900{color:#ffdc7b}
+
+.epp-reference-theme .epp-hero>.mx-auto.grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:12px}
+.epp-reference-theme .epp-hero .exam-hero-title{display:block!important;visibility:visible!important;opacity:1!important;position:relative;z-index:2;color:#123a83!important}
+.epp-reference-theme .epp-hero p{position:relative;z-index:2;color:#294775!important}
+.epp-reference-theme .epp-hero .b3d-scene{min-width:0;overflow:visible}
+.epp-reference-theme .epp-hero .b3d-book{max-width:100%}
+.epp-reference-theme .epp-hero .btn-gold{position:relative;z-index:2}
+@media(max-width:767px){
+ .epp-reference-theme .epp-hero>.mx-auto.grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:2px}
+ .epp-reference-theme .epp-hero .exam-hero-title{font-size:clamp(19px,5.5vw,25px);line-height:1.12}
+ .epp-reference-theme .epp-hero p{font-size:9px;line-height:1.35}
+ .epp-reference-theme .epp-hero .b3d-scene{height:150px}
+ .epp-reference-theme .epp-hero .b3d-book{scale:.55}
+ .epp-reference-theme .epp-hero .b3d-wrap{scale:.72}
+}
+
+@media(max-width:767px){
+ .epp-reference-theme .epp-hero{min-height:220px;padding-top:17px;padding-bottom:14px}
+ .epp-reference-theme .epp-hero .exam-hero-title{font-size:19px;line-height:1.12;max-width:190px}
+ .epp-reference-theme .epp-hero p{font-size:8px;line-height:1.35;max-width:185px}
+ .epp-reference-theme .epp-hero .b3d-scene{height:155px}
+ .epp-reference-theme .epp-hero .b3d-book{scale:.48}
+ .epp-reference-theme .epp-hero .b3d-wrap.open{transform:translateX(0)}
+ .epp-reference-theme .epp-hero .b3d-fl{display:none}
+ .epp-reference-theme .epp-hero-slider>button[aria-label="Previous hero slide"],.epp-reference-theme .epp-hero-slider>button[aria-label="Next hero slide"]{display:none}
+ .epp-reference-theme .epp-popular>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .epp-reference-theme .epp-popular button{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:5px 4px;font-size:9px}
+}
+
+@media(max-width:767px){
+ .epp-reference-theme{width:100%;max-width:100vw;overflow-x:hidden}
+ .epp-reference-theme .home-product-section .grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%;min-width:0}
+ .epp-reference-theme .exam-card{width:100%;min-width:0;max-width:100%}
+ .epp-reference-theme .exam-card>button{width:100%;min-width:0;max-width:100%}
+ .epp-reference-theme .exam-cover.bk-on{width:auto;max-width:calc(100% - 10px)}
+ .epp-reference-theme .epp-popular>div{width:100%;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .epp-reference-theme .epp-hero .b3d-scene{overflow:hidden}
+ .epp-reference-theme .epp-hero .b3d-book{scale:.34}
+ .epp-reference-theme .epp-hero .b3d-wrap{scale:.9}
+}
+
+.epp-reference-theme .epp-hero-books{display:flex;align-items:center;justify-content:center;gap:16px;min-width:0;height:235px;perspective:900px}
+.epp-reference-theme .epp-hero-book{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;width:112px;height:158px;padding:12px 9px 10px 14px;border-radius:3px 8px 8px 3px;color:#fff;box-shadow:12px 15px 22px #16366b38,inset 8px 0 10px #071b4d55;transform:rotateY(-13deg);border-left:5px solid #0b2d72;overflow:hidden}
+.epp-reference-theme .epp-hero-book:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#ffffff30,transparent 42%,#061a4930);pointer-events:none}
+.epp-reference-theme .epp-hero-book-blue{background:linear-gradient(145deg,#2864df,#102b76);transform:rotateY(-15deg) translateY(-5px)}
+.epp-reference-theme .epp-hero-book-green{background:linear-gradient(145deg,#168b52,#07502f);transform:rotateY(-8deg) translateY(8px)}
+.epp-reference-theme .epp-hero-book .epp-book-kicker{font-size:7px;letter-spacing:.1em;font-weight:800;color:#d8e7ff}
+.epp-reference-theme .epp-hero-book strong{font-size:12px;line-height:1.15;font-weight:900;text-shadow:0 1px 2px #061a49}
+.epp-reference-theme .epp-hero-book i{width:max-content;border:1px solid #ffda70;border-radius:20px;padding:2px 6px;font-size:7px;font-style:normal;font-weight:900;color:#ffe28b}
+.epp-reference-theme .epp-hero-book small{font-size:6px;letter-spacing:.12em;font-weight:800;color:#ffffffb0}
+@media(max-width:767px){
+ .epp-reference-theme .epp-hero-books{height:145px;gap:6px}
+ .epp-reference-theme .epp-hero-book{width:61px;height:88px;padding:7px 4px 6px 7px;gap:4px;border-left-width:3px;border-radius:2px 5px 5px 2px;box-shadow:6px 8px 12px #16366b38}
+ .epp-reference-theme .epp-hero-book .epp-book-kicker{font-size:4px}
+ .epp-reference-theme .epp-hero-book strong{font-size:6px;line-height:1.1}
+ .epp-reference-theme .epp-hero-book i{font-size:4px;padding:1px 3px}
+ .epp-reference-theme .epp-hero-book small{font-size:4px}
+}
