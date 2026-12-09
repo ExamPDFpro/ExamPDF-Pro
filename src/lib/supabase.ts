@@ -7,8 +7,9 @@ export type Product = {
   preview_enabled?: boolean; preview_pdf_path?: string; is_featured?: boolean;
   featured_order?: number; is_active?: boolean; is_published?: boolean;
   slug?: string; title_bn?: string; title_hi?: string; description_bn?: string; description_hi?: string;
+  format?: string; language?: string; edition?: string; published_on?: string; publisher?: string; exam_name?: string;
 };
-export const PRODUCT_COLS = 'id,title,description,category_id,selling_price,original_price,cover_url,preview_enabled,preview_pdf_path,is_featured,featured_order,is_active,is_published,created_at,slug,title_bn,title_hi,description_bn,description_hi';
+export const PRODUCT_COLS = 'id,title,description,category_id,selling_price,original_price,cover_url,preview_enabled,preview_pdf_path,is_featured,featured_order,is_active,is_published,created_at,slug,title_bn,title_hi,description_bn,description_hi,format,language,edition,published_on,publisher,exam_name';
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 export const isSupabaseConfigured = !!(url && key && !url.includes('YOUR_PROJECT') && !key.includes('YOUR_'));
