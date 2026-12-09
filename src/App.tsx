@@ -163,7 +163,7 @@ export default function App() {
       const getId=(key:string,store:Storage)=>{let v=store.getItem(key);if(!v){v=crypto.randomUUID().replace(/-/g,'');store.setItem(key,v);}return v;};
       const vid=getId('epp_vid',localStorage),sid=getId('epp_sid',sessionStorage);
       const width=window.innerWidth,device=width<768?'mobile':width<1024?'tablet':'desktop';
-      void supabase.rpc('track_visit',{p_vid:vid,p_sid:sid,p_path:window.location.pathname,p_ref:document.referrer||null,p_device:device,p_product:routePdf?.id||null});
+      supabase.rpc('track_visit',{p_vid:vid,p_sid:sid,p_path:window.location.pathname,p_ref:document.referrer||null,p_device:device,p_product:routePdf?.id||null}).then(({error})=>{if(error)console.warn('Visitor tracking failed:',error.message);},()=>undefined);
     } catch { /* visitor tracking must never interrupt shopping */ }
   }, [routeSlug,routePdf?.id]);
   const heroT = dynGroup("hero", { title: { v: site.hero?.title || "India’s Exam Preparation Hub for West Bengal", tkey: "hero.title" }, highlight: { v: site.hero?.highlight || "West Bengal", tkey: "hero.highlight" }, text: { v: site.hero?.text || "PDF Books, Mock Tests, Question Banks and Previous Year Papers — all in one place.", tkey: "hero.text" } });
