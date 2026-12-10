@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+﻿import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { BookOpen, FileText, Headphones, Heart, Languages, Mail, Search, ShieldCheck, ShoppingCart, User, X } from "lucide-react";
 import { supabase, PRODUCT_COLS, pub, fnErr, type Product } from "./lib/supabase";
 import Preview from "./Preview";
@@ -88,15 +88,15 @@ export default function App() {
   }, [site]);
   useEffect(() => {   // website name + favicon from admin settings
     const b = site.brand || {};
-    if (b.title) document.title = b.title + (b.tagline ? " – " + b.tagline : "");
+    if (b.title) document.title = b.title + (b.tagline ? " â€“ " + b.tagline : "");
     if (b.favicon_url) { let l = document.querySelector("link[rel='icon']") as HTMLLinkElement | null; if (!l) { l = document.createElement("link"); l.rel = "icon"; document.head.appendChild(l); } l.href = b.favicon_url; }
   }, [site]);
   // Add to Cart opens the full-screen Cart page straight away (no sticky bar on browsing pages).
-  const add = (p: Product) => { if (p.is_demo) return say("এটি Demo Preview — আসল PDF আপলোড না হওয়া পর্যন্ত কেনা যাবে না।"); if (owned.includes(p.id)) return say(t("cart.owned")); if (!cart.includes(p.id)) { setCart([...cart, p.id]); setSavedIds((s) => s.filter((x) => x !== p.id)); } setModal({ t: "cart" }); };
+  const add = (p: Product) => { if (p.is_demo) return say("à¦à¦Ÿà¦¿ Demo Preview â€” à¦†à¦¸à¦² PDF à¦†à¦ªà¦²à§‹à¦¡ à¦¨à¦¾ à¦¹à¦“à§Ÿà¦¾ à¦ªà¦°à§à¦¯à¦¨à§à¦¤ à¦•à§‡à¦¨à¦¾ à¦¯à¦¾à¦¬à§‡ à¦¨à¦¾à¥¤"); if (owned.includes(p.id)) return say(t("cart.owned")); if (!cart.includes(p.id)) { setCart([...cart, p.id]); setSavedIds((s) => s.filter((x) => x !== p.id)); } setModal({ t: "cart" }); };
   const saveLater = (id: string) => { setCart((c) => c.filter((x) => x !== id)); setSavedIds((s) => (s.includes(id) ? s : [...s, id])); };
   const restoreSaved = (id: string) => { setSavedIds((s) => s.filter((x) => x !== id)); if (owned.includes(id)) return say(t("cart.owned")); setCart((c) => (c.includes(id) ? c : [...c, id])); };
   const download = async (p: Product) => { const { data, error } = await supabase.functions.invoke("download-pdf", { body: { product_id: p.id } }); if (error || !data?.url) return say((await fnErr(error, data)) || t("dl.failed")); window.location.href = data.url; };
-  const buy = (p: Product) => { if (p.is_demo) return say("এটি Demo Preview — আসল PDF আপলোড না হওয়া পর্যন্ত কেনা যাবে না।"); setModal(user ? { t: "checkout", p } : { t: "auth", p }); };
+  const buy = (p: Product) => { if (p.is_demo) return say("à¦à¦Ÿà¦¿ Demo Preview â€” à¦†à¦¸à¦² PDF à¦†à¦ªà¦²à§‹à¦¡ à¦¨à¦¾ à¦¹à¦“à§Ÿà¦¾ à¦ªà¦°à§à¦¯à¦¨à§à¦¤ à¦•à§‡à¦¨à¦¾ à¦¯à¦¾à¦¬à§‡ à¦¨à¦¾à¥¤"); setModal(user ? { t: "checkout", p } : { t: "auth", p }); };
   const prods = useMemo(() => products.map((p) => ({ ...p, ...locItem(p as any, ["title", "description"]) }) as Product), [products, lang]);
   const cartItems = cart.map((id) => prods.find((p) => p.id === id)).filter(Boolean) as Product[];
   const cn = (c: any) => dyn("cat." + c.id, c.name);
@@ -139,16 +139,16 @@ export default function App() {
         </div>
         <div className="exam-meta"><h3 className="line-clamp-2 min-h-[38px] text-[13px] font-semibold leading-5 sm:text-sm">{p.title}</h3>
           <p className="mt-1 text-[10px] font-medium text-blue-700">PDF Download Now!</p>
-          {(p as any).rating ? <p className="mt-1 text-[11px] text-amber-500">★ {(p as any).rating} ({(p as any).rating_count||0})</p> : <p className="mt-1 text-[11px] text-slate-400">☆ No reviews yet</p>}
-          <div className="mt-1.5 flex flex-wrap items-center gap-1.5"><span className="text-lg font-black text-blue-900">₹{p.selling_price}</span>
-            {pct(p) > 0 && <><s className="text-xs text-slate-400">₹{p.original_price}</s><span className="rounded bg-amber-300 px-1.5 py-0.5 text-[10px] font-extrabold text-blue-950">{t("card.off", { n: pct(p) })}</span></>}</div>
+          {(p as any).rating ? <p className="mt-1 text-[11px] text-amber-500">â˜… {(p as any).rating} ({(p as any).rating_count||0})</p> : <p className="mt-1 text-[11px] text-slate-400">â˜† No reviews yet</p>}
+          <div className="mt-1.5 flex flex-wrap items-center gap-1.5"><span className="text-lg font-black text-blue-900">â‚¹{p.selling_price}</span>
+            {pct(p) > 0 && <><s className="text-xs text-slate-400">â‚¹{p.original_price}</s><span className="rounded bg-amber-300 px-1.5 py-0.5 text-[10px] font-extrabold text-blue-950">{t("card.off", { n: pct(p) })}</span></>}</div>
         </div>
       </button>
       <div className="exam-actions grid grid-cols-2 gap-2 px-2 pb-3"><button type="button" className="btn-outline" onClick={() => add(p)} disabled={!!p.is_demo}>{p.is_demo ? "DEMO" : "ADD"}</button><button type="button" className="btn-primary" onClick={() => buy(p)} disabled={!!p.is_demo}>{p.is_demo ? "PREVIEW" : "BUY"}</button></div>
     </article>;
   };
   const Sec = (title: string, list: Product[], desc?: string, sectionKey?: string) => list.length ? (
-    <section key={sectionKey||title} className={"home-product-section mx-auto max-w-[1100px] px-4 py-4 section-"+(sectionKey||"standard")}><div className="section-heading mb-3 flex items-center justify-between gap-3"><div className="min-w-0"><h2 className="exam-section-title text-base font-extrabold md:text-lg">{title}</h2>{desc && <p className="mt-0.5 text-xs text-slate-500">{desc}</p>}</div>{sectionKey&&<button className="text-xs font-bold text-blue-700" onClick={()=>{window.location.hash="#/section/"+sectionKey;window.location.reload();}}>View All →</button>}</div><div className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-5 [perspective:1100px]">{list.map(Card)}</div></section>) : null;
+    <section key={sectionKey||title} className={"home-product-section mx-auto max-w-[1100px] px-4 py-4 section-"+(sectionKey||"standard")}><div className="section-heading mb-3 flex items-center justify-between gap-3"><div className="min-w-0"><h2 className="exam-section-title text-base font-extrabold md:text-lg">{title}</h2>{desc && <p className="mt-0.5 text-xs text-slate-500">{desc}</p>}</div>{sectionKey&&<button className="text-xs font-bold text-blue-700" onClick={()=>{window.location.hash="#/section/"+sectionKey;window.location.reload();}}>View All â†’</button>}</div><div className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-5 [perspective:1100px]">{list.map(Card)}</div></section>) : null;
 
   const cfg = site.sections || {};
   const S = (id: string, tkey: Key, list: Product[]) => Sec(dyn("sec." + id, cfg.titles?.[id] || en[tkey], tkey), cfg.limits?.[id] ? list.slice(0, cfg.limits[id]) : list, cfg.descs?.[id] ? dyn("secdesc." + id, cfg.descs[id]) : undefined, ({best:"best_selling",featured:"featured",latest:"latest",offers:"offers"} as any)[id]);
@@ -167,19 +167,34 @@ export default function App() {
       supabase.rpc('track_visit',{p_vid:vid,p_sid:sid,p_path:window.location.pathname,p_ref:document.referrer||null,p_device:device,p_product:routePdf?.id||null}).then(({error})=>{if(error)console.warn('Visitor tracking failed:',error.message);},()=>undefined);
     } catch { /* visitor tracking must never interrupt shopping */ }
   }, [routeSlug,routePdf?.id]);
-  const heroT = dynGroup("hero", { title: { v: site.hero?.title || "India’s Exam Preparation Hub for West Bengal", tkey: "hero.title" }, highlight: { v: site.hero?.highlight || "West Bengal", tkey: "hero.highlight" }, text: { v: site.hero?.text || "PDF Books, Mock Tests, Question Banks and Previous Year Papers — all in one place.", tkey: "hero.text" } });
+  const heroT = dynGroup("hero", { title: { v: site.hero?.title || "Indiaâ€™s Exam Preparation Hub for West Bengal", tkey: "hero.title" }, highlight: { v: site.hero?.highlight || "West Bengal", tkey: "hero.highlight" }, text: { v: site.hero?.text || "PDF Books, Mock Tests, Question Banks and Previous Year Papers â€” all in one place.", tkey: "hero.text" } });
   return (
     <div className="epp-reference-theme min-h-screen">
       <NoticeBar notice={site.notice} />
       <header className="epp-header sticky top-0 z-30">
-        <div className="mx-auto flex max-w-[1100px] items-center gap-3 px-4 py-2.5">
-          <div className="shrink-0"><div className="flex items-center gap-1">{site.brand?.logo_url && <img src={site.brand.logo_url} alt="Logo" className="mb-0.5 h-7" />}<div className="text-lg font-extrabold text-blue-900">{site.brand?.title || "ExamPDF Pro"}</div></div><div className="hidden text-[10px] text-blue-700 sm:block">{dyn("brand.tagline", site.brand?.tagline || en["brand.tagline"], "brand.tagline")}</div></div>
-          {site.header?.show_search !== false ? <div className="relative flex-1"><Search className="absolute left-3 top-2.5 h-4 w-4 text-white/50" /><input className="input pl-9" placeholder={dyn("hdr.search", T.search_placeholder, "hdr.search")} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&q.trim()){window.location.hash="#/search/"+encodeURIComponent(q.trim());window.location.reload();}}} /></div> : <div className="flex-1" />}
-          {site.header?.show_cart !== false && <button aria-label={t("hdr.cart")} onClick={() => setModal({ t: "cart" })} className="relative p-2"><ShoppingCart />{cart.length > 0 && <span className="absolute -right-0.5 -top-0.5 rounded-full bg-gold px-1.5 text-xs font-bold text-navy">{cart.length}</span>}</button>}
-          {site.header?.show_account !== false && <button aria-label={t("hdr.account")} onClick={() => setModal({ t: user ? "account" : "auth" })} className="p-2"><User /></button>}
+        <div className="epp-header-main mx-auto flex max-w-[1200px] items-center gap-5 px-4 py-3">
+          <a href="/" onClick={(e)=>{e.preventDefault();setCat(null);setQ("");window.scrollTo({top:0,behavior:"smooth"});}} className="epp-brand shrink-0" aria-label="ExamPDF Pro Home">
+            {site.brand?.logo_url ? <img src={site.brand.logo_url} alt="ExamPDF Pro" className="epp-brand-image" /> : <BookOpen className="epp-brand-mark" strokeWidth={2.4} />}
+            <span className="epp-brand-copy"><strong>{site.brand?.title || "ExamPDF Pro"}</strong><small>{dyn("brand.tagline", site.brand?.tagline || "Your Success, Our Mission", "brand.tagline")}</small></span>
+          </a>
+          {site.header?.show_search !== false && <form className="epp-search relative ml-auto flex min-w-0 flex-1 items-center" onSubmit={(e)=>{e.preventDefault();if(q.trim()){window.location.hash="#/search/"+encodeURIComponent(q.trim());window.location.reload();}}}>
+            <Search className="epp-search-icon" />
+            <input aria-label="Search PDFs" className="input" placeholder={dyn("hdr.search", "Search WBCS, WB Police, ICDS PDFs...", "hdr.search")} value={q} onChange={(e)=>setQ(e.target.value)} />
+            <button type="submit" className="epp-search-submit">Search</button>
+          </form>}
+          <div className="epp-header-actions flex shrink-0 items-center gap-2">
+            {site.header?.show_cart !== false && <button aria-label={t("hdr.cart")} onClick={() => setModal({ t: "cart" })} className="epp-header-icon relative"><ShoppingCart />{cart.length > 0 && <span className="absolute -right-1 -top-1 rounded-full bg-red-500 px-1.5 text-[10px] font-bold text-white">{cart.length}</span>}</button>}
+            {site.header?.show_account !== false && <button aria-label={t("hdr.account")} onClick={() => setModal({ t: user ? "account" : "auth" })} className="epp-header-icon"><User /></button>}
+          </div>
         </div>
-        <nav className="epp-nav mx-auto flex max-w-[1100px] items-center gap-1 overflow-x-auto px-4 pb-2 text-xs font-semibold">
-          {["Home","WBCS","WBPSC","WB Police","Kolkata Police","SSC","Railway","Banking","Mock Test","More"].map((label,i)=><button key={label} type="button" onClick={()=>{if(i===0){setCat(null);setQ("");window.scrollTo({top:0,behavior:"smooth"});}else{const c=displayCats.find((x:any)=>String(x.name).toLowerCase().includes(label.toLowerCase()));if(c)setCat(c.id);else document.getElementById("secs")?.scrollIntoView({behavior:"smooth"});}}}>{label}</button>)}
+        <nav className="epp-nav mx-auto flex max-w-[1200px] items-stretch justify-between gap-1 overflow-x-auto px-4 text-sm font-bold" aria-label="Main navigation">
+          {["Home","All Exams","PDF Books","Mock Test","Offers","More"].map((label,i)=><button key={label} type="button" onClick={()=>{
+            if(i===0){setCat(null);setQ("");window.scrollTo({top:0,behavior:"smooth"});}
+            else if(i===1||i===2){setCat(null);document.getElementById("secs")?.scrollIntoView({behavior:"smooth"});}
+            else if(i===3){document.querySelector(".section-mock_tests")?.scrollIntoView({behavior:"smooth"});}
+            else if(i===4){document.querySelector(".section-offers")?.scrollIntoView({behavior:"smooth"});}
+            else document.querySelector(".site-footer")?.scrollIntoView({behavior:"smooth"});
+          }}>{label}</button>)}
         </nav>
       </header>
 
@@ -233,7 +248,7 @@ export default function App() {
             <div><p className="mb-2 font-bold text-gold">{dyn("foot.support", F.support_title || en["foot.support"], "foot.support")}</p>
               {site.contact?.email ? <a className={cl} href={`mailto:${site.contact.email}`}><Mail className="mr-2 inline h-4 w-4" />{t("foot.contact")}</a> : <span className={cl}><Mail className="mr-2 inline h-4 w-4" />{t("foot.contact")}</span>}
               <PageLinks g="support" />
-              {(site.contact?.email || site.contact?.phone) && <p className="mt-2 text-xs text-white/50">{site.contact?.email}{site.contact?.email && site.contact?.phone ? " • " : ""}{site.contact?.phone}</p>}</div>
+              {(site.contact?.email || site.contact?.phone) && <p className="mt-2 text-xs text-white/50">{site.contact?.email}{site.contact?.email && site.contact?.phone ? " â€¢ " : ""}{site.contact?.phone}</p>}</div>
             <div><p className="mb-2 font-bold text-gold">{dyn("foot.legal", F.legal_title || en["foot.legal"], "foot.legal")}</p>
               <PageLinks g="legal" />
               {F.show_language !== false && <><p className="mb-1 mt-4 flex items-center gap-2 font-bold text-gold"><Languages className="h-4 w-4" />{t("common.language")}</p>
