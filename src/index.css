@@ -344,3 +344,43 @@ header .input { min-height: 40px; border-radius: 14px; background: rgb(255 255 2
  .epp-reference-theme .epp-nav{min-height:45px;border-radius:0;justify-content:flex-start}
  .epp-reference-theme .epp-nav button{flex:0 0 auto;height:45px;padding:0 16px;font-size:12px}
 }
+
+/* Header balance refinement only — homepage content below remains untouched. */
+.epp-reference-theme .epp-header-main{max-width:1240px;min-height:96px;gap:clamp(18px,2.4vw,34px);padding:15px 22px 13px}
+.epp-reference-theme .epp-brand{min-width:285px;gap:13px}
+.epp-reference-theme .epp-brand-mark{width:58px;height:58px}
+.epp-reference-theme .epp-brand-copy strong{font-size:clamp(25px,2.2vw,31px);letter-spacing:-1.25px;white-space:nowrap}
+.epp-reference-theme .epp-brand-copy small{font-size:11px;margin-top:7px;white-space:nowrap}
+.epp-reference-theme .epp-search{flex:0 1 520px;width:100%;max-width:520px;height:50px}
+.epp-reference-theme .epp-search .input{font-size:14px}
+.epp-reference-theme .epp-header-actions{gap:10px}
+.epp-reference-theme .epp-header-icon{width:46px;height:46px;border-radius:15px}
+.epp-reference-theme .epp-nav{max-width:1240px;min-height:50px;padding:0 22px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;overflow:visible}
+.epp-reference-theme .epp-nav button{width:100%;height:50px;min-width:0;padding:0 12px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;letter-spacing:.1px}
+.epp-reference-theme .epp-nav button:first-child{border-radius:10px 0 0 0}
+.epp-reference-theme .epp-nav button:last-child{border-radius:0 10px 0 0}
+@media(max-width:900px) and (min-width:768px){
+ .epp-reference-theme .epp-header-main{gap:14px;padding-left:16px;padding-right:16px}
+ .epp-reference-theme .epp-brand{min-width:230px;gap:9px}
+ .epp-reference-theme .epp-brand-mark{width:48px;height:48px}
+ .epp-reference-theme .epp-brand-copy strong{font-size:23px}
+ .epp-reference-theme .epp-search{flex-basis:390px}
+ .epp-reference-theme .epp-search-submit{padding:0 15px}
+ .epp-reference-theme .epp-nav{padding-left:12px;padding-right:12px}
+ .epp-reference-theme .epp-nav button{font-size:12px;padding:0 6px}
+}
+@media(max-width:767px){
+ .epp-reference-theme .epp-header-main{min-height:0;display:flex;flex-wrap:wrap;gap:10px;padding:11px 12px}
+ .epp-reference-theme .epp-brand{min-width:0;flex:1 1 auto;gap:8px}
+ .epp-reference-theme .epp-brand-mark{width:42px;height:42px}
+ .epp-reference-theme .epp-brand-copy strong{font-size:21px;letter-spacing:-.7px}
+ .epp-reference-theme .epp-brand-copy small{font-size:9px;margin-top:4px}
+ .epp-reference-theme .epp-header-actions{margin-left:auto;gap:6px}
+ .epp-reference-theme .epp-header-icon{width:37px;height:37px;border-radius:11px}
+ .epp-reference-theme .epp-search{order:3;flex:0 0 100%;max-width:none;height:43px}
+ .epp-reference-theme .epp-search .input{height:33px;min-height:33px;font-size:12px}
+ .epp-reference-theme .epp-search-submit{height:33px;padding:0 15px;font-size:12px}
+ .epp-reference-theme .epp-nav{min-height:44px;display:flex;justify-content:flex-start;gap:0;overflow-x:auto;padding:0 8px}
+ .epp-reference-theme .epp-nav button{flex:1 0 auto;width:auto;height:44px;min-width:max-content;padding:0 15px;font-size:11px}
+ .epp-reference-theme .epp-nav button:first-child,.epp-reference-theme .epp-nav button:last-child{border-radius:0}
+}
