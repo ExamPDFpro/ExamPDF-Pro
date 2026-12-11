@@ -684,3 +684,6 @@ header .input { min-height: 40px; border-radius: 14px; background: rgb(255 255 2
  .epp-reference-theme .epp-hero-main section.relative.isolate>img{object-position:right center!important}
  .epp-reference-theme .epp-hero-main section.relative.isolate>div.absolute.inset-0.-z-10{background:linear-gradient(90deg,rgba(6,22,56,.96) 0%,rgba(6,30,70,.84) 60%,rgba(6,30,70,.28) 100%)!important}
 }
+
+/* When no real published content cards exist yet, keep student reviews full-width. */
+.epp-reference-theme .epp-home-bottom-grid:not(:has(.epp-content-section)) .epp-home-reviews{grid-column:1/-1!important}
