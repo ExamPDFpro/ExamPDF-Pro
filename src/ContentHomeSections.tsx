@@ -1,9 +1,36 @@
-import {useEffect,useState} from 'react';
-import {supabase} from './lib/supabase';
+﻿import { useEffect, useState } from "react";
+import { BookOpenCheck, ClipboardCheck, FileText, GraduationCap, Newspaper, ScrollText, Sparkles } from "lucide-react";
+import { supabase } from "./lib/supabase";
+
 type TypeRow={key:string;label:string;plural_label:string;description:string|null;home_limit:number;sort_order:number};
 type Item={id:string;type_key:string;title:string;slug:string;summary:string|null;cover_url:string|null;file_url:string|null;external_url:string|null;data:Record<string,any>};
-export default function ContentHomeSections(){
+const icons:Record<string,any>={mock_test:ClipboardCheck,question_bank:BookOpenCheck,previous_paper:FileText,syllabus:GraduationCap,free_material:Sparkles,blog:Newspaper};
+const themes:Record<string,string>={mock_test:"blue",question_bank:"green",previous_paper:"orange",syllabus:"cyan",free_material:"emerald",blog:"violet"};
+export default function ContentHomeSections({visibility={}}:{visibility?:Record<string,{desktop?:boolean;mobile?:boolean}>}){
  const [groups,setGroups]=useState<{type:TypeRow;items:Item[]}[]>([]);
- useEffect(()=>{let live=true;(async()=>{const [t,i]=await Promise.all([supabase.from('content_types').select('key,label,plural_label,description,home_limit,sort_order').eq('is_active',true).order('sort_order'),supabase.from('content_items').select('id,type_key,title,slug,summary,cover_url,file_url,external_url,data').eq('status','published').order('is_featured',{ascending:false}).order('sort_order').order('published_at',{ascending:false}).limit(200)]);if(!live)return;if(t.error||i.error)return;const rows=(t.data||[]).map((type:any)=>({type,items:(i.data||[]).filter((x:any)=>x.type_key===type.key).slice(0,Math.max(0,type.home_limit))})).filter(x=>x.items.length);setGroups(rows);})();return()=>{live=false;};},[]);
- return <>{groups.map(({type,items})=><section key={type.key} className={'content-home-section mx-auto max-w-[1100px] px-4 py-3 type-'+type.key}><div className="mb-2 flex items-center justify-between gap-3"><div><h2 className="text-sm font-extrabold md:text-base">{type.label}</h2>{type.description&&<p className="mt-0.5 text-[11px] text-slate-500">{type.description}</p>}</div><button className="text-[11px] font-bold text-blue-700" onClick={()=>{window.location.hash='#/content/'+type.key;window.location.reload();}}>View All →</button></div><div className="grid gap-2">{items.map(x=><article key={x.id} className="content-home-card flex items-center gap-3 p-3">{x.cover_url&&<img src={x.cover_url} alt="" className="h-16 w-12 shrink-0 rounded-md object-cover"/>}<div className="min-w-0 flex-1"><h3 className="line-clamp-1 text-xs font-bold md:text-sm">{x.title}</h3>{x.summary&&<p className="mt-1 line-clamp-2 text-[11px]">{x.summary}</p>}<button className="mt-1.5 text-[11px] font-bold text-blue-700" onClick={()=>{window.location.hash='#/content/'+type.key;window.location.reload();}}>Explore {type.label} →</button></div></article>)}</div></section>)}</>;
+ useEffect(()=>{let live=true;(async()=>{
+  const [t,i]=await Promise.all([
+   supabase.from("content_types").select("key,label,plural_label,description,home_limit,sort_order").eq("is_active",true).order("sort_order"),
+   supabase.from("content_items").select("id,type_key,title,slug,summary,cover_url,file_url,external_url,data").eq("status","published").eq("is_demo",false).order("is_featured",{ascending:false}).order("sort_order").order("published_at",{ascending:false}).limit(200)
+  ]);
+  if(!live||t.error||i.error)return;
+  const rows=(t.data||[]).filter((type:any)=>type.key!=="exam_update").map((type:any)=>({type,items:(i.data||[]).filter((x:any)=>x.type_key===type.key).slice(0,type.home_limit>0?type.home_limit:undefined)})).filter(x=>x.items.length);
+  setGroups(rows);
+ })();return()=>{live=false;};},[]);
+ const primary=groups.filter(g=>["mock_test","question_bank","previous_paper","syllabus","free_material"].includes(g.type.key));
+ const blogs=groups.filter(g=>g.type.key==="blog");
+ const other=groups.filter(g=>!["mock_test","question_bank","previous_paper","syllabus","free_material","blog"].includes(g.type.key));
+ const card=(type:TypeRow,item:Item)=> <a key={item.id} href={item.external_url||("#/content/"+type.key)} target={item.external_url?"_blank":undefined} rel={item.external_url?"noopener noreferrer":undefined} className="epp-content-item">
+  {item.cover_url?<img src={item.cover_url} alt="" loading="lazy"/>:<span className="epp-content-item-icon">PDF</span>}
+  <span className="epp-content-item-copy"><strong>{item.title}</strong>{item.summary&&<small>{item.summary}</small>}<em>{type.key==="mock_test"?"Explore Test":type.key==="question_bank"?"Practice Now":type.key==="previous_paper"?"View Paper":type.key==="syllabus"?"View Details":"Read More"} →</em></span>
+ </a>;
+ const render=(g:{type:TypeRow;items:Item[]})=>{const Icon=icons[g.type.key]||ScrollText;return <section key={g.type.key} className={"epp-content-section epp-content-"+(themes[g.type.key]||"blue")+" type-"+g.type.key+(visibility[g.type.key]?.desktop===false?" epp-hide-desktop":"")+(visibility[g.type.key]?.mobile===false?" epp-hide-mobile":"")}>
+  <div className="epp-content-section-head"><span><Icon size={21}/></span><div><h2>{g.type.label}</h2>{g.type.description&&<p>{g.type.description}</p>}</div><a href={"#/content/"+g.type.key}>View All →</a></div>
+  <div className="epp-content-items">{g.items.map(x=>card(g.type,x))}</div>
+ </section>;};
+ return <div className="epp-content-home mx-auto max-w-[1240px] px-3">
+  {primary.length>0&&<div className="epp-content-feature-grid">{primary.map(render)}</div>}
+  {other.map(render)}
+  {blogs.map(render)}
+ </div>;
 }

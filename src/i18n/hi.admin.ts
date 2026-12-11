@@ -1,5 +1,6 @@
 import type { enAdmin } from './en.admin';
 export const hiAdmin: Record<keyof typeof enAdmin, string> = {
+  "ad.tab.homepage_ui": "Homepage UI",
   "ad.tab.overview": "अवलोकन",
   "ad.tab.products": "PDF उत्पाद",
   "ad.tab.categories": "परीक्षा श्रेणियाँ",

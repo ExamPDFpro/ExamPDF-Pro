@@ -1,5 +1,5 @@
 ﻿import { lazy, Suspense, useEffect, useMemo, useState } from "react";
-import { BookOpen, FileText, Headphones, Heart, Languages, Mail, Search, ShieldCheck, ShoppingCart, User, X } from "lucide-react";
+import { Bell, BookOpen, ChevronRight, ClipboardCheck, FileText, Headphones, Heart, Home, Languages, Mail, Search, ShieldCheck, ShoppingCart, User, X } from "lucide-react";
 import { supabase, PRODUCT_COLS, pub, fnErr, type Product } from "./lib/supabase";
 import Preview from "./Preview";
 import Checkout from "./Checkout";
@@ -20,6 +20,8 @@ import PdfPage from "./PdfPage";
 import StoreListing from "./StoreListing";
 import ContentListing from "./ContentListing";
 import ContentHomeSections from "./ContentHomeSections";
+import ExamUpdatesPanel from "./ExamUpdatesPanel";
+import HomepageOfferBanner from "./HomepageOfferBanner";
 import ProductRecommendations from "./ProductRecommendations";
 const AffiliateApply = lazy(() => import("./AffiliateApply"));
 import { captureRef } from "./lib/affiliate";
@@ -46,8 +48,9 @@ export default function App() {
   const [best, setBest] = useState<string[]>([]), [site, setSite] = useState<Record<string, any>>({}), [owned, setOwned] = useState<string[]>([]), [storeSections,setStoreSections] = useState<any[]>([]), [routeProduct,setRouteProduct] = useState<Product|null>(null);
   const [cart, setCart] = useState<string[]>(() => loadCart()), [savedIds, setSavedIds] = useState<string[]>(() => loadSaved());
   const [likes, setLikes] = useState<Record<string, number>>({}), [myLikes, setMyLikes] = useState<string[]>([]), [reviews, setReviews] = useState<any[]>([]);
-  const [q, setQ] = useState(""), [cat, setCat] = useState<string | null>(null), [modal, setModal] = useState<Modal>(null), [toast, setToast] = useState("");
+  const [q, setQ] = useState(""), [cat, setCat] = useState<string | null>(null), [modal, setModal] = useState<Modal>(null), [toast, setToast] = useState(""), [newsletterEmail,setNewsletterEmail]=useState(""), [newsletterBusy,setNewsletterBusy]=useState(false);
   const say = (m: string) => { setToast(m); setTimeout(() => setToast(""), 2800); };
+  const subscribeNewsletter=async(e:any)=>{e.preventDefault();const email=newsletterEmail.trim().toLowerCase();if(!email)return;setNewsletterBusy(true);const {error}=await supabase.from("newsletter_subscribers").insert({email,status:"active",source:"footer"});setNewsletterBusy(false);if(error?.code==="23505"){say("এই Email আগে থেকেই Subscribe করা আছে।");return;}if(error){say("Subscribe করা যায়নি: "+error.message);return;}setNewsletterEmail("");say("ধন্যবাদ! Update পাওয়ার জন্য Subscribe হয়েছে।");};
   const t = useT(), lang = useLang(), [loaded, setLoaded] = useState(false), routeSlug = pdfRouteSlug(), routeSection = /^#\/section\/([^/?#]+)/.exec(window.location.hash)?.[1] || null, routeContent = /^#\/content\/([^/?#]+)/.exec(window.location.hash)?.[1] || null, routeSearch = /^#\/search\/([^/?#]+)/.exec(window.location.hash)?.[1] || null;
 
   useEffect(() => {
@@ -57,7 +60,7 @@ export default function App() {
   }, []);
   useEffect(() => { (async () => {
     const [p, c, w, b, h] = await Promise.all([
-      supabase.from("pdf_products").select(PRODUCT_COLS).eq("is_published", true).eq("is_active", true).order("created_at", { ascending: false }),
+      supabase.from("pdf_products").select(PRODUCT_COLS).eq("is_published", true).eq("is_active", true).eq("is_demo", false).order("created_at", { ascending: false }),
       supabase.from("exam_categories").select("id,name,slug,image_url,sort_order,is_hidden").order("sort_order"),
       supabase.from("website_settings").select("*"), supabase.rpc("best_selling_products", { p_limit: 8 }), supabase.rpc("store_home")]);
     setProducts((p.data as any) || []); setCats(c.data || []); setStoreSections(Array.isArray(h.data)?h.data:[]);
@@ -88,19 +91,21 @@ export default function App() {
   }, [site]);
   useEffect(() => {   // website name + favicon from admin settings
     const b = site.brand || {};
-    if (b.title) document.title = b.title + (b.tagline ? " â€“ " + b.tagline : "");
+    if (b.title) document.title = b.title + (b.tagline ? " – " + b.tagline : "");
     if (b.favicon_url) { let l = document.querySelector("link[rel='icon']") as HTMLLinkElement | null; if (!l) { l = document.createElement("link"); l.rel = "icon"; document.head.appendChild(l); } l.href = b.favicon_url; }
   }, [site]);
   // Add to Cart opens the full-screen Cart page straight away (no sticky bar on browsing pages).
-  const add = (p: Product) => { if (p.is_demo) return say("à¦à¦Ÿà¦¿ Demo Preview â€” à¦†à¦¸à¦² PDF à¦†à¦ªà¦²à§‹à¦¡ à¦¨à¦¾ à¦¹à¦“à§Ÿà¦¾ à¦ªà¦°à§à¦¯à¦¨à§à¦¤ à¦•à§‡à¦¨à¦¾ à¦¯à¦¾à¦¬à§‡ à¦¨à¦¾à¥¤"); if (owned.includes(p.id)) return say(t("cart.owned")); if (!cart.includes(p.id)) { setCart([...cart, p.id]); setSavedIds((s) => s.filter((x) => x !== p.id)); } setModal({ t: "cart" }); };
+  const add = (p: Product) => { if (p.is_demo) return say("This is a demo preview. Real PDF files have not been uploaded yet."); if (owned.includes(p.id)) return say(t("cart.owned")); if (!cart.includes(p.id)) { setCart([...cart, p.id]); setSavedIds((s) => s.filter((x) => x !== p.id)); } setModal({ t: "cart" }); };
   const saveLater = (id: string) => { setCart((c) => c.filter((x) => x !== id)); setSavedIds((s) => (s.includes(id) ? s : [...s, id])); };
   const restoreSaved = (id: string) => { setSavedIds((s) => s.filter((x) => x !== id)); if (owned.includes(id)) return say(t("cart.owned")); setCart((c) => (c.includes(id) ? c : [...c, id])); };
   const download = async (p: Product) => { const { data, error } = await supabase.functions.invoke("download-pdf", { body: { product_id: p.id } }); if (error || !data?.url) return say((await fnErr(error, data)) || t("dl.failed")); window.location.href = data.url; };
-  const buy = (p: Product) => { if (p.is_demo) return say("à¦à¦Ÿà¦¿ Demo Preview â€” à¦†à¦¸à¦² PDF à¦†à¦ªà¦²à§‹à¦¡ à¦¨à¦¾ à¦¹à¦“à§Ÿà¦¾ à¦ªà¦°à§à¦¯à¦¨à§à¦¤ à¦•à§‡à¦¨à¦¾ à¦¯à¦¾à¦¬à§‡ à¦¨à¦¾à¥¤"); setModal(user ? { t: "checkout", p } : { t: "auth", p }); };
+  const buy = (p: Product) => { if (p.is_demo) return say("This is a demo preview. Real PDF files have not been uploaded yet."); setModal(user ? { t: "checkout", p } : { t: "auth", p }); };
   const prods = useMemo(() => products.map((p) => ({ ...p, ...locItem(p as any, ["title", "description"]) }) as Product), [products, lang]);
   const cartItems = cart.map((id) => prods.find((p) => p.id === id)).filter(Boolean) as Product[];
   const cn = (c: any) => dyn("cat." + c.id, c.name);
-  const T: any = { ...DEFAULT_TEXTS, ...(site.texts || {}) }, F: any = site.footer || {};
+  const T: any = { ...DEFAULT_TEXTS, ...(site.texts || {}) }, F: any = site.footer || {}, H: any = site.homepage_ui || {};
+  const mobileNavDefaults:any[]=[{id:"home",label:"Home",visible:true,target:"home"},{id:"books",label:"Books",visible:true,target:"books"},{id:"mock_test",label:"Mock Test",visible:true,target:"mock_test"},{id:"updates",label:"Updates",visible:true,target:"updates"},{id:"account",label:"Account",visible:true,target:"account"}];
+  const mobileNavItems=(H.mobile_nav?.items?.length?H.mobile_nav.items:mobileNavDefaults).map((d:any)=>({...mobileNavDefaults.find(x=>x.id===d.id),...d})).filter((x:any)=>x.id&&x.visible!==false); const [activeMobileNav,setActiveMobileNav]=useState("home");
   // Keep all eight core exam chips, while honoring Admin renames, visibility and order.
   // The seed migration assigns core categories sort_order 1..8, so a renamed category
   // remains attached to its original slot instead of creating a duplicate default chip.
@@ -139,25 +144,25 @@ export default function App() {
         </div>
         <div className="exam-meta"><h3 className="line-clamp-2 min-h-[38px] text-[13px] font-semibold leading-5 sm:text-sm">{p.title}</h3>
           <p className="mt-1 text-[10px] font-medium text-blue-700">PDF Download Now!</p>
-          {(p as any).rating ? <p className="mt-1 text-[11px] text-amber-500">â˜… {(p as any).rating} ({(p as any).rating_count||0})</p> : <p className="mt-1 text-[11px] text-slate-400">â˜† No reviews yet</p>}
-          <div className="mt-1.5 flex flex-wrap items-center gap-1.5"><span className="text-lg font-black text-blue-900">â‚¹{p.selling_price}</span>
-            {pct(p) > 0 && <><s className="text-xs text-slate-400">â‚¹{p.original_price}</s><span className="rounded bg-amber-300 px-1.5 py-0.5 text-[10px] font-extrabold text-blue-950">{t("card.off", { n: pct(p) })}</span></>}</div>
+          {(p as any).rating ? <p className="mt-1 text-[11px] text-amber-500">★ {(p as any).rating} ({(p as any).rating_count||0})</p> : <p className="mt-1 text-[11px] text-slate-400">☆ No reviews yet</p>}
+          <div className="mt-1.5 flex flex-wrap items-center gap-1.5"><span className="text-lg font-black text-blue-900">₹{p.selling_price}</span>
+            {pct(p) > 0 && <><s className="text-xs text-slate-400">₹{p.original_price}</s><span className="rounded bg-amber-300 px-1.5 py-0.5 text-[10px] font-extrabold text-blue-950">{t("card.off", { n: pct(p) })}</span></>}</div>
         </div>
       </button>
       <div className="exam-actions grid grid-cols-2 gap-2 px-2 pb-3"><button type="button" className="btn-outline" onClick={() => add(p)} disabled={!!p.is_demo}>{p.is_demo ? "DEMO" : "ADD"}</button><button type="button" className="btn-primary" onClick={() => buy(p)} disabled={!!p.is_demo}>{p.is_demo ? "PREVIEW" : "BUY"}</button></div>
     </article>;
   };
   const Sec = (title: string, list: Product[], desc?: string, sectionKey?: string) => list.length ? (
-    <section key={sectionKey||title} className={"home-product-section mx-auto max-w-[1100px] px-4 py-4 section-"+(sectionKey||"standard")}><div className="section-heading mb-3 flex items-center justify-between gap-3"><div className="min-w-0"><h2 className="exam-section-title text-base font-extrabold md:text-lg">{title}</h2>{desc && <p className="mt-0.5 text-xs text-slate-500">{desc}</p>}</div>{sectionKey&&<button className="text-xs font-bold text-blue-700" onClick={()=>{window.location.hash="#/section/"+sectionKey;window.location.reload();}}>View All â†’</button>}</div><div className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-5 [perspective:1100px]">{list.map(Card)}</div></section>) : null;
+    <section id={sectionKey==="featured"?"products":undefined} key={sectionKey||title} className={"home-product-section mx-auto max-w-[1100px] px-4 py-4 section-"+(sectionKey||"standard")+(H.section_devices?.[sectionKey||""]?.desktop===false?" epp-hide-desktop":"")+(H.section_devices?.[sectionKey||""]?.mobile===false?" epp-hide-mobile":"")}><div className="section-heading mb-3 flex items-center justify-between gap-3"><div className="min-w-0"><h2 className="exam-section-title text-base font-extrabold md:text-lg">{title}</h2>{desc && <p className="mt-0.5 text-xs text-slate-500">{desc}</p>}</div>{sectionKey&&<button className="text-xs font-bold text-blue-700" onClick={()=>{window.location.hash="#/section/"+sectionKey;window.location.reload();}}>View All →</button>}</div><div className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-5 [perspective:1100px]">{list.map(Card)}</div></section>) : null;
 
   const cfg = site.sections || {};
   const S = (id: string, tkey: Key, list: Product[]) => Sec(dyn("sec." + id, cfg.titles?.[id] || en[tkey], tkey), cfg.limits?.[id] ? list.slice(0, cfg.limits[id]) : list, cfg.descs?.[id] ? dyn("secdesc." + id, cfg.descs[id]) : undefined, ({best:"best_selling",featured:"featured",latest:"latest",offers:"offers"} as any)[id]);
   const secMap: Record<string, any> = { featured: S("featured", "sec.featured", prods.filter((p) => p.is_featured).sort((a, b) => (a.featured_order || 0) - (b.featured_order || 0))), latest: S("latest", "sec.latest", prods.slice(0, 4)), best: S("best", "sec.best", bestP), offers: S("offers", "sec.offers", offers) };
   const secOrder = [...["best", "featured", "latest", "offers"].filter((x) => !(cfg.order || []).includes(x)), ...(cfg.order || [])].filter((id: string, i: number, a: string[]) => secMap[id] && a.indexOf(id) === i && !(cfg.hidden || []).includes(id));
-  const homeSections = storeSections.length ? storeSections.map((s:any)=>{const items=(s.items||[]).map((x:any)=>({...x,selling_price:x.price,original_price:x.original_price||0,cover_url:x.cover_url,is_featured:false,featured_order:0,description:"",category_id:null} as Product));return Sec(s.title,items,s.subtitle,s.key);}) : secOrder.map((id:string)=><div key={id}>{secMap[id]}</div>);
+  const homeSections = storeSections.length ? storeSections.map((s:any)=>{const items=(s.items||[]).filter((x:any)=>!x.is_demo).map((x:any)=>({...x,selling_price:x.price,original_price:x.original_price||0,cover_url:x.cover_url,is_featured:false,featured_order:0,description:"",category_id:null} as Product));return Sec(s.title,items,s.subtitle,s.key);}) : secOrder.map((id:string)=><div key={id}>{secMap[id]}</div>);
   const m = modal, pp = m?.p ? prods.find((x) => x.id === m.p!.id) || m.p : undefined;
   const routePdf = routeSlug ? prods.find((x) => x.slug === routeSlug) || routeProduct || undefined : undefined;
-  useEffect(() => { if(!routeSlug){setRouteProduct(null);return;}if(!loaded)return;if(prods.some(x=>x.slug===routeSlug)){setRouteProduct(null);return;}let live=true;supabase.from("pdf_products").select(PRODUCT_COLS).eq("slug",routeSlug).eq("is_published",true).eq("is_active",true).maybeSingle().then(({data}:any)=>{if(live)setRouteProduct(data||null);});return()=>{live=false;};},[routeSlug,prods,loaded]);
+  useEffect(() => { if(!routeSlug){setRouteProduct(null);return;}if(!loaded)return;if(prods.some(x=>x.slug===routeSlug)){setRouteProduct(null);return;}let live=true;supabase.from("pdf_products").select(PRODUCT_COLS).eq("slug",routeSlug).eq("is_published",true).eq("is_active",true).eq("is_demo",false).maybeSingle().then(({data}:any)=>{if(live)setRouteProduct(data||null);});return()=>{live=false;};},[routeSlug,prods,loaded]);
   useEffect(() => { if (routePdf) captureRef(routePdf.id); }, [routePdf?.id]);
   useEffect(() => {
     try {
@@ -167,7 +172,7 @@ export default function App() {
       supabase.rpc('track_visit',{p_vid:vid,p_sid:sid,p_path:window.location.pathname,p_ref:document.referrer||null,p_device:device,p_product:routePdf?.id||null}).then(({error})=>{if(error)console.warn('Visitor tracking failed:',error.message);},()=>undefined);
     } catch { /* visitor tracking must never interrupt shopping */ }
   }, [routeSlug,routePdf?.id]);
-  const heroT = dynGroup("hero", { title: { v: site.hero?.title || "Indiaâ€™s Exam Preparation Hub for West Bengal", tkey: "hero.title" }, highlight: { v: site.hero?.highlight || "West Bengal", tkey: "hero.highlight" }, text: { v: site.hero?.text || "PDF Books, Mock Tests, Question Banks and Previous Year Papers â€” all in one place.", tkey: "hero.text" } });
+  const heroT = dynGroup("hero", { title: { v: site.hero?.title || "India\u2019s Exam Preparation Hub for West Bengal", tkey: "hero.title" }, highlight: { v: site.hero?.highlight || "West Bengal", tkey: "hero.highlight" }, text: { v: site.hero?.text || "PDF Books, Mock Tests, Question Banks and Previous Year Papers \u2014 all in one place.", tkey: "hero.text" } });
   return (
     <div className="epp-reference-theme min-h-screen">
       <NoticeBar notice={site.notice} />
@@ -184,39 +189,60 @@ export default function App() {
           </form>}
           <div className="epp-header-actions flex shrink-0 items-center gap-2">
             {site.header?.show_cart !== false && <button aria-label={t("hdr.cart")} onClick={() => setModal({ t: "cart" })} className="epp-header-icon relative"><ShoppingCart />{cart.length > 0 && <span className="absolute -right-1 -top-1 rounded-full bg-red-500 px-1.5 text-[10px] font-bold text-white">{cart.length}</span>}</button>}
-            {site.header?.show_account !== false && <button aria-label={t("hdr.account")} onClick={() => setModal({ t: user ? "account" : "auth" })} className="epp-header-icon"><User /></button>}
+            {site.header?.show_account !== false && <><button aria-label={user ? "Account" : "Login"} onClick={() => setModal({ t: user ? "account" : "auth" })} className="epp-header-auth"><User /><span>{user ? "Account" : "Login"}</span></button>{!user && <button aria-label="Register" onClick={() => setModal({ t: "auth" })} className="epp-header-register">Register</button>}</>}
           </div>
         </div>
         <nav className="epp-nav mx-auto flex max-w-[1200px] items-stretch justify-between gap-1 overflow-x-auto px-4 text-sm font-bold" aria-label="Main navigation">
-          {["Home","All Exams","PDF Books","Mock Test","Offers","More"].map((label,i)=><button key={label} type="button" onClick={()=>{
+          {["Home","All Exams","PDF Books","Mock Test","Offers","Exam Updates & Blog","More"].map((label,i)=><button key={label} type="button" onClick={()=>{
             if(i===0){setCat(null);setQ("");window.scrollTo({top:0,behavior:"smooth"});}
-            else if(i===1||i===2){setCat(null);document.getElementById("secs")?.scrollIntoView({behavior:"smooth"});}
+            else if(i===1){setCat(null);document.getElementById("secs")?.scrollIntoView({behavior:"smooth"});} else if(i===2){document.getElementById("products")?.scrollIntoView({behavior:"smooth"});}
             else if(i===3){document.querySelector(".section-mock_tests")?.scrollIntoView({behavior:"smooth"});}
-            else if(i===4){document.querySelector(".section-offers")?.scrollIntoView({behavior:"smooth"});}
+            else if(i===4){document.querySelector(".section-offers")?.scrollIntoView({behavior:"smooth"});} else if(i===5){document.querySelector(".epp-updates-panel")?.scrollIntoView({behavior:"smooth"});}
             else document.querySelector(".site-footer")?.scrollIntoView({behavior:"smooth"});
           }}>{label}</button>)}
         </nav>
       </header>
 
       {routeSearch ? <StoreListing sectionKey="" initialSearch={decodeURIComponent(routeSearch)} onOpen={slug=>{window.location.hash="#/pdf/"+encodeURIComponent(slug);window.location.reload();}} onAdd={p=>add({id:p.id,title:p.title,slug:p.slug,selling_price:p.price,original_price:p.original_price,cover_url:p.cover_url,is_demo:p.is_demo} as Product)} onBuy={p=>buy({id:p.id,title:p.title,slug:p.slug,selling_price:p.price,original_price:p.original_price,cover_url:p.cover_url,is_demo:p.is_demo} as Product)}/> : routeContent ? <ContentListing typeKey={decodeURIComponent(routeContent)}/> : routeSection ? <StoreListing sectionKey={decodeURIComponent(routeSection)} onOpen={slug=>{window.location.hash="#/pdf/"+encodeURIComponent(slug);window.location.reload();}} onAdd={p=>add({id:p.id,title:p.title,slug:p.slug,selling_price:p.price,original_price:p.original_price,cover_url:p.cover_url,is_demo:p.is_demo} as Product)} onBuy={p=>buy({id:p.id,title:p.title,slug:p.slug,selling_price:p.price,original_price:p.original_price,cover_url:p.cover_url,is_demo:p.is_demo} as Product)}/> : routeSlug ? (loaded ? <><PdfPage p={routePdf} category={routePdf ? (() => { const c = displayCats.find((x) => x.id === routePdf.category_id); return c ? cn(c) : undefined; })() : undefined} owned={!!routePdf && owned.includes(routePdf.id)} brand={site.brand?.title || "ExamPDF Pro"} onBuy={() => routePdf && buy(routePdf)} onAdd={() => routePdf && add(routePdf)} onDownload={() => routePdf && download(routePdf)} onPreview={() => routePdf && setModal({ t: "preview", p: routePdf })} />{routePdf&&<ProductRecommendations categorySlug={displayCats.find((x)=>x.id===routePdf.category_id)?.slug} currentId={routePdf.id}/>}</> : <p className="py-16 text-center text-white/60">{t("common.loading")}</p>) : <>
-      <HeroSlideshow
-        defaultHero={<WbcsCampaignSlide/>}
-        pdfBookHero={<PdfBookCampaignSlide book={site.book}/>}
-      />
+      <div className="epp-hero-layout mx-auto grid max-w-[1240px] items-stretch gap-3 px-3">
+        <div className="epp-hero-main min-w-0">
+          <HeroSlideshow
+            defaultHero={<WbcsCampaignSlide/>}
+            pdfBookHero={<PdfBookCampaignSlide book={site.book}/>}
+          />
+        </div>
+        <ExamUpdatesPanel visibility={H.section_devices?.exam_updates}/>
+      </div>
 
       <div className="epp-trust mx-auto flex max-w-[1100px] flex-wrap justify-center gap-2 px-4 pt-2">{(site.trust?.items || ["100% Exam Focused","Updated Content","Instant Download","Affordable Price"]).map((x: string, i: number) => [x, i] as const).filter(([x]) => x).map(([x, i]) => <span key={i}>{dyn("trust." + i, x, ("trust." + (i + 1)) as Key)}</span>)}</div>
-      <section id="secs" className="epp-popular mx-auto max-w-[1100px] px-4 pt-5"><h2 className="exam-section-title mb-3 text-base font-extrabold">{dyn("sec.popular", T.popular_title, "sec.popular")}</h2>
-        <div className="flex flex-wrap gap-2 pb-2">
-          {displayCats.slice(0,8).map((c) => <button key={c.id} onClick={() => setCat(cat===c.id?null:c.id)} className={cat === c.id ? "btn-gold shrink-0" : "btn-blue shrink-0"}>{c.image_url && <img src={c.image_url} alt="" className="mr-1.5 inline h-5 w-5 rounded-full object-cover" />}{cn(c)}</button>)}
-        </div></section>
+      <section id="secs" className={"epp-popular mx-auto max-w-[1240px] px-3 pt-4"+(H.section_devices?.popular_exams?.desktop===false?" epp-hide-desktop":"")+(H.section_devices?.popular_exams?.mobile===false?" epp-hide-mobile":"")}>
+        <div className="epp-section-bar"><div><span className="epp-section-emoji">🏆</span><div><h2>{dyn("sec.popular", T.popular_title, "sec.popular")==="Popular"?"Popular Exams":dyn("sec.popular", T.popular_title, "sec.popular")}</h2><p>Choose your West Bengal exam</p></div></div><button onClick={()=>setCat(null)}>View All Exams <ChevronRight size={15}/></button></div>
+        <div className="epp-exam-grid">
+          {displayCats.slice(0,8).map((c,i) => <button key={c.id} onClick={() => setCat(cat===c.id?null:c.id)} className={"epp-exam-tile"+(cat===c.id?" active":"")}>
+            {c.image_url ? <img src={c.image_url} alt="" /> : <span className="epp-exam-emoji">{["🏛️","👮","📘","🎓","🚂","📋","📚","🛡️"][i%8]}</span>}
+            <span><strong>{cn(c)}</strong><small>{c.description||["West Bengal Civil Services","Constable & SI","Class 10","Class 12","NTPC / Group D"][i%5]}</small></span><ChevronRight size={16}/>
+          </button>)}
+        </div>
+      </section>
 
       {filtering ? (shown.length ? Sec(t("sec.results"), shown) : <p className="py-10 text-center text-white/60">{t("sec.nothing")}</p>) : <>
         {homeSections}
-        <ContentHomeSections />
+        <HomepageOfferBanner config={H.offer||{}} visibility={H.section_devices?.offer_banner||{}}/>
+        <div className="epp-home-bottom-grid"><ContentHomeSections visibility={H.section_devices||{}} />{!T.reviews_hidden && <div className={"epp-home-reviews"+(H.section_devices?.student_reviews?.desktop===false?" epp-hide-desktop":"")+(H.section_devices?.student_reviews?.mobile===false?" epp-hide-mobile":"")}><ReviewsSection T={T} reviews={reviews} products={prods} onWrite={() => (user ? setModal({ t: "review" }) : setModal({ t: "auth" }))} /></div>}</div>
         {products.length === 0 && loaded && <p className="py-10 text-center text-white/60">{t("sec.empty")}</p>}</>}
       </>}
 
-      {!T.reviews_hidden && !filtering && !routeSlug && <ReviewsSection T={T} reviews={reviews} products={prods} onWrite={() => (user ? setModal({ t: "review" }) : setModal({ t: "auth" }))} />}
+
+      <div className="epp-mobile-nav-spacer" aria-hidden="true"/>
+      <nav className="epp-mobile-bottom-nav" aria-label="Mobile navigation">
+        {mobileNavItems.map((it:any)=> <button key={it.id} className={activeMobileNav===it.target?"active":""} onClick={()=>{setActiveMobileNav(it.target);
+          if(it.target==="home"){setCat(null);setQ("");window.scrollTo({top:0,behavior:"smooth"});}
+          else if(it.target==="books"){document.getElementById("products")?.scrollIntoView({behavior:"smooth"});}
+          else if(it.target==="mock_test")document.querySelector(".type-mock_test")?.scrollIntoView({behavior:"smooth"});
+          else if(it.target==="updates")document.querySelector(".epp-updates-panel")?.scrollIntoView({behavior:"smooth"});
+          else if(it.target==="account")setModal({t:user?"account":"auth"});
+        }}><span>{it.id==="home"?<Home size={19}/>:it.id==="books"?<BookOpen size={19}/>:it.id==="mock_test"?<ClipboardCheck size={19}/>:it.id==="updates"?<Bell size={19}/>:<User size={19}/>}</span><b>{it.label}</b></button>)}
+      </nav>
       <footer className="site-footer mt-10 border-t border-gold/30 px-4 pt-8 text-sm text-white/60 max-md:pb-14">
         {(() => {
           const go = (c: string | null, query?: string) => { if (routeSlug) { history.replaceState(null, "", location.pathname + location.search); location.reload(); return; } setCat(c); if (query !== undefined) setQ(query); document.getElementById("secs")?.scrollIntoView({ behavior: "smooth" }); };
@@ -232,7 +258,7 @@ export default function App() {
           const PageLinks = ({ g }: { g: string }) => <>{pages.filter((x: any) => x.group === g).map((x: any) => /^https?:\/\//.test(x.url || "")
             ? <a key={x.id} href={x.url} target="_blank" rel="noopener noreferrer" className={cl}>{dyn(`page.${x.id}.label`, x.label, pk(x.id))}</a>
             : <button key={x.id} className={cl} onClick={() => setModal({ t: "page", page: x })}>{dyn(`page.${x.id}.label`, x.label, pk(x.id))}</button>)}</>;
-          return <div className="mx-auto grid max-w-[1100px] grid-cols-2 gap-6 pb-6 md:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
+          return <div className="mx-auto grid max-w-[1100px] grid-cols-2 gap-6 pb-6 md:grid-cols-[1.4fr_1fr_1fr_1fr_1fr_1.2fr]">
             <div className="col-span-2 md:col-span-1">
               <p className="flex items-center gap-2 text-lg font-black text-gold"><BookOpen className="h-5 w-5" />{site.brand?.title || "ExamPDF Pro"}</p>
               <p className="mt-1 text-xs text-white/50">{dyn("brand.tagline", site.brand?.tagline || en["brand.tagline"], "brand.tagline")}</p>
@@ -248,7 +274,8 @@ export default function App() {
             <div><p className="mb-2 font-bold text-gold">{dyn("foot.support", F.support_title || en["foot.support"], "foot.support")}</p>
               {site.contact?.email ? <a className={cl} href={`mailto:${site.contact.email}`}><Mail className="mr-2 inline h-4 w-4" />{t("foot.contact")}</a> : <span className={cl}><Mail className="mr-2 inline h-4 w-4" />{t("foot.contact")}</span>}
               <PageLinks g="support" />
-              {(site.contact?.email || site.contact?.phone) && <p className="mt-2 text-xs text-white/50">{site.contact?.email}{site.contact?.email && site.contact?.phone ? " â€¢ " : ""}{site.contact?.phone}</p>}</div>
+              {(site.contact?.email || site.contact?.phone) && <p className="mt-2 text-xs text-white/50">{site.contact?.email}{site.contact?.email && site.contact?.phone ? " • " : ""}{site.contact?.phone}</p>}</div>
+            {F.newsletter_visible!==false && <div><p className="mb-2 font-bold text-gold">{F.newsletter_title||"Subscribe for Updates"}</p><p className="mb-2 text-xs text-white/55">{F.newsletter_text||"Get new exam alerts and PDF updates."}</p><form onSubmit={subscribeNewsletter} className="space-y-2"><input type="email" required maxLength={254} className="input w-full !py-2 text-sm" placeholder="Enter your email" value={newsletterEmail} onChange={e=>setNewsletterEmail(e.target.value)}/><button type="submit" disabled={newsletterBusy} className="btn-gold w-full !py-2">{newsletterBusy?"Subscribing…":"Subscribe"}</button></form></div>}
             <div><p className="mb-2 font-bold text-gold">{dyn("foot.legal", F.legal_title || en["foot.legal"], "foot.legal")}</p>
               <PageLinks g="legal" />
               {F.show_language !== false && <><p className="mb-1 mt-4 flex items-center gap-2 font-bold text-gold"><Languages className="h-4 w-4" />{t("common.language")}</p>

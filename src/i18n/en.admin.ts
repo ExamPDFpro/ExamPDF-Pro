@@ -1,5 +1,6 @@
 // English admin-panel texts (source of truth). bn.admin.ts / hi.admin.ts must have exactly the same keys.
 export const enAdmin = {
+  "ad.tab.homepage_ui": "Homepage UI",
   "ad.tab.overview": "Overview",
   "ad.tab.products": "PDF Products",
   "ad.tab.categories": "Exam Categories",

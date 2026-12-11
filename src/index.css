@@ -384,3 +384,303 @@ header .input { min-height: 40px; border-radius: 14px; background: rgb(255 255 2
  .epp-reference-theme .epp-nav button{flex:1 0 auto;width:auto;height:44px;min-width:max-content;padding:0 15px;font-size:11px}
  .epp-reference-theme .epp-nav button:first-child,.epp-reference-theme .epp-nav button:last-child{border-radius:0}
 }
+
+/* Reference homepage layout: desktop and mobile compositions */
+.epp-reference-theme{background:linear-gradient(180deg,#eaf5ff 0%,#f4f8ff 48%,#eaf3ff 100%);color:#0c3479}
+.epp-reference-theme .epp-header{background:linear-gradient(180deg,#fff 0%,#f6fbff 100%)}
+.epp-reference-theme .epp-header-main{max-width:1240px}
+.epp-reference-theme .epp-nav{max-width:1240px}
+.epp-reference-theme .epp-hero-layout{grid-template-columns:minmax(0,1fr) 290px;margin-top:10px}
+.epp-reference-theme .epp-hero-main{min-width:0}
+.epp-reference-theme .epp-hero-main>div{height:100%}
+.epp-reference-theme .epp-hero-main .exam-hero{height:100%;min-height:330px;border-radius:18px}
+.epp-reference-theme .epp-updates-panel{align-self:stretch;overflow:hidden;border:1px solid #f3c34d;border-radius:18px;background:#fff;box-shadow:0 8px 24px #174b9a20}
+.epp-reference-theme .epp-updates-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 14px;background:linear-gradient(110deg,#ffb900,#ff7b16);color:#fff;font-weight:900}
+.epp-reference-theme .epp-updates-head>span,.epp-reference-theme .epp-updates-head>a{display:flex;align-items:center;gap:6px}
+.epp-reference-theme .epp-updates-head>a{font-size:11px;border-radius:20px;background:#fff;color:#17458e;padding:5px 8px}
+.epp-reference-theme .epp-updates-list{padding:6px 10px}
+.epp-reference-theme .epp-update-row{display:flex;align-items:center;gap:9px;padding:10px 2px;border-bottom:1px solid #e6eefb;color:#163b7c;text-decoration:none}
+.epp-reference-theme .epp-update-row:last-child{border-bottom:0}
+.epp-reference-theme .epp-update-row>b{flex:none;border-radius:14px;background:#1682e9;color:white;padding:4px 7px;font-size:9px;font-weight:900}
+.epp-reference-theme .epp-update-row>b.is-new{background:#ed343e}
+.epp-reference-theme .epp-update-row>span{min-width:0;display:grid;gap:3px}
+.epp-reference-theme .epp-update-row strong{font-size:12px;line-height:1.25}
+.epp-reference-theme .epp-update-row small{font-size:10px;color:#7185a8}
+.epp-reference-theme .epp-update-empty{display:flex;min-height:170px;align-items:center;justify-content:center;gap:10px;padding:18px;color:#6881a8;font-size:12px;text-align:center}
+.epp-reference-theme .epp-trust{max-width:1240px!important;display:flex;justify-content:space-around!important;gap:8px;padding:9px 14px!important;margin:9px auto 0;border:1px solid #d5e6ff;border-radius:14px;background:#fff;box-shadow:0 4px 14px #174b9a12}
+.epp-reference-theme .epp-trust span{font-size:11px;font-weight:800;color:#24508e}
+.epp-reference-theme .epp-section-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.epp-reference-theme .epp-section-bar>div{display:flex;align-items:center;gap:10px}
+.epp-reference-theme .epp-section-emoji{display:grid;width:42px;height:42px;place-items:center;border-radius:13px;background:linear-gradient(135deg,#ffdc69,#ffab00);font-size:24px;box-shadow:0 4px 10px #d99b2840}
+.epp-reference-theme .epp-section-bar h2{font-size:20px;font-weight:950;line-height:1.1;color:#123c87}
+.epp-reference-theme .epp-section-bar p{margin-top:3px;font-size:11px;color:#6680a8}
+.epp-reference-theme .epp-section-bar>button{display:flex;align-items:center;gap:4px;border-radius:20px;background:#0753c9;padding:8px 13px;color:white;font-size:11px;font-weight:900}
+.epp-reference-theme .epp-exam-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.epp-reference-theme .epp-exam-tile{display:flex;align-items:center;gap:10px;min-width:0;min-height:78px;padding:10px;border:1px solid #cbdff9;border-radius:14px;background:linear-gradient(180deg,#fff,#f1f7ff);box-shadow:0 4px 12px #174b9a12;color:#123b80;text-align:left;transition:transform .18s,box-shadow .18s}
+.epp-reference-theme .epp-exam-tile:hover{transform:translateY(-2px);box-shadow:0 8px 18px #174b9a22}
+.epp-reference-theme .epp-exam-tile.active{border-color:#1768ed;background:#e7f1ff;box-shadow:0 0 0 2px #1768ed20}
+.epp-reference-theme .epp-exam-tile>img,.epp-reference-theme .epp-exam-emoji{width:45px;height:45px;flex:none;object-fit:contain;border-radius:10px}
+.epp-reference-theme .epp-exam-emoji{display:grid;place-items:center;background:#e5efff;font-size:27px}
+.epp-reference-theme .epp-exam-tile>span:nth-child(2){display:grid;min-width:0;gap:3px;flex:1}
+.epp-reference-theme .epp-exam-tile strong{font-size:13px;font-weight:900;line-height:1.2}
+.epp-reference-theme .epp-exam-tile small{font-size:10px;line-height:1.2;color:#6c83a8}
+.epp-reference-theme .home-product-section{max-width:1240px!important;padding-top:13px!important;padding-bottom:13px!important}
+.epp-reference-theme .section-heading{margin-bottom:9px!important}
+.epp-reference-theme .exam-section-title{color:#123b83!important;font-weight:950!important}
+.epp-reference-theme .home-product-section .grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
+.epp-reference-theme .exam-card{display:flex;flex-direction:column;border:1px solid #d3e3fa!important;border-radius:14px!important;background:#fff!important;box-shadow:0 4px 13px #194b9518!important;color:#173b7a!important}
+.epp-reference-theme .exam-card>button{flex:1}
+.epp-reference-theme .exam-cover.bk-on{margin:8px auto 0;width:calc(100% - 16px);max-width:160px;background:linear-gradient(145deg,#f3f7ff,#e7efff)!important;border:0!important}
+.epp-reference-theme .exam-meta{padding:8px 9px 3px!important}
+.epp-reference-theme .exam-meta h3{color:#123a80!important;font-weight:850!important}
+.epp-reference-theme .exam-actions{padding:7px 9px 10px!important}
+.epp-reference-theme .exam-actions .btn-outline,.epp-reference-theme .exam-actions .btn-primary{border-radius:9px!important;font-size:10px!important;font-weight:900!important}
+.epp-reference-theme .epp-content-home{display:grid;gap:12px}
+.epp-reference-theme .epp-content-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.epp-reference-theme .epp-content-section{overflow:hidden;border:1px solid #cbdff9;border-radius:15px;background:#fff;box-shadow:0 4px 15px #174b9a14}
+.epp-reference-theme .epp-content-section-head{display:flex;align-items:center;gap:10px;padding:11px 13px;color:#fff}
+.epp-reference-theme .epp-content-section-head>span{display:grid;width:36px;height:36px;flex:none;place-items:center;border-radius:11px;background:#ffffff26}
+.epp-reference-theme .epp-content-section-head>div{min-width:0;flex:1}
+.epp-reference-theme .epp-content-section-head h2{font-size:16px;font-weight:950;line-height:1.15}
+.epp-reference-theme .epp-content-section-head p{margin-top:2px;font-size:10px;color:#ffffffd9}
+.epp-reference-theme .epp-content-section-head>a{flex:none;border-radius:20px;background:#ffffffef;padding:6px 9px;color:#123b83;font-size:10px;font-weight:900}
+.epp-reference-theme .epp-content-blue .epp-content-section-head{background:linear-gradient(100deg,#0751bf,#08a3e7)}
+.epp-reference-theme .epp-content-green .epp-content-section-head{background:linear-gradient(100deg,#07854b,#21b66a)}
+.epp-reference-theme .epp-content-orange .epp-content-section-head{background:linear-gradient(100deg,#e45a12,#ffad35)}
+.epp-reference-theme .epp-content-cyan .epp-content-section-head{background:linear-gradient(100deg,#087eae,#12b9d6)}
+.epp-reference-theme .epp-content-emerald .epp-content-section-head{background:linear-gradient(100deg,#047857,#22a06b)}
+.epp-reference-theme .epp-content-violet .epp-content-section-head{background:linear-gradient(100deg,#6426b8,#a32de0)}
+.epp-reference-theme .epp-content-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}
+.epp-reference-theme .epp-content-item{display:flex;align-items:center;gap:9px;min-width:0;border:1px solid #e3ecfa;border-radius:11px;background:#f8fbff;padding:8px;color:#153b7e;text-decoration:none}
+.epp-reference-theme .epp-content-item>img,.epp-reference-theme .epp-content-item-icon{width:48px;height:58px;flex:none;object-fit:cover;border-radius:7px}
+.epp-reference-theme .epp-content-item-icon{display:grid;place-items:center;background:linear-gradient(145deg,#245fe0,#102e7c);color:#fff;font-size:11px;font-weight:950}
+.epp-reference-theme .epp-content-item-copy{display:grid;min-width:0;gap:4px}
+.epp-reference-theme .epp-content-item-copy strong{font-size:11px;font-weight:900;line-height:1.25}
+.epp-reference-theme .epp-content-item-copy small{font-size:9px;line-height:1.3;color:#6a80a5}
+.epp-reference-theme .epp-content-item-copy em{font-size:9px;font-style:normal;font-weight:900;color:#0756c9}
+.epp-reference-theme .epp-mobile-bottom-nav,.epp-reference-theme .epp-mobile-nav-spacer{display:none}
+.epp-reference-theme .site-footer{background:linear-gradient(130deg,#061e58,#082f7d)!important;color:#fff!important;border-top:3px solid #1b76e8!important}
+@media(max-width:767px){
+ .epp-reference-theme{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+ .epp-reference-theme .epp-header{position:relative!important}
+ .epp-reference-theme .epp-header-main{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:9px!important;padding:10px 12px!important}
+ .epp-reference-theme .epp-brand{min-width:0!important;gap:7px!important}
+ .epp-reference-theme .epp-brand-mark{width:38px!important;height:38px!important}
+ .epp-reference-theme .epp-brand-copy strong{font-size:20px!important}
+ .epp-reference-theme .epp-brand-copy small{font-size:8px!important}
+ .epp-reference-theme .epp-search{grid-column:1/-1;order:3;margin:0!important;max-width:none!important}
+ .epp-reference-theme .epp-header-actions{grid-column:2;grid-row:1}
+ .epp-reference-theme .epp-nav{display:flex!important;justify-content:flex-start!important;overflow-x:auto!important;scrollbar-width:none;padding:0 7px!important}
+ .epp-reference-theme .epp-nav::-webkit-scrollbar{display:none}
+ .epp-reference-theme .epp-nav button{flex:0 0 auto!important;min-width:max-content!important;padding:0 14px!important;font-size:11px!important}
+ .epp-reference-theme .epp-hero-layout{grid-template-columns:minmax(0,1fr)!important;gap:8px!important;margin-top:8px}
+ .epp-reference-theme .epp-hero-main .exam-hero{min-height:220px!important;border-radius:15px!important}
+ .epp-reference-theme .epp-updates-panel{display:none}
+ .epp-reference-theme .epp-trust{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px!important;padding:9px!important}
+ .epp-reference-theme .epp-trust span{font-size:9px;text-align:center}
+ .epp-reference-theme .epp-popular{padding-top:14px!important}
+ .epp-reference-theme .epp-section-bar h2{font-size:16px}
+ .epp-reference-theme .epp-section-emoji{width:35px;height:35px;font-size:20px}
+ .epp-reference-theme .epp-section-bar>button{padding:7px 9px;font-size:9px}
+ .epp-reference-theme .epp-exam-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .epp-reference-theme .epp-exam-tile{min-height:66px;padding:7px;gap:7px;border-radius:11px}
+ .epp-reference-theme .epp-exam-tile>img,.epp-reference-theme .epp-exam-emoji{width:35px;height:35px}
+ .epp-reference-theme .epp-exam-emoji{font-size:21px}
+ .epp-reference-theme .epp-exam-tile strong{font-size:11px}
+ .epp-reference-theme .epp-exam-tile small{font-size:8px}
+ .epp-reference-theme .home-product-section{padding:10px 12px!important}
+ .epp-reference-theme .home-product-section .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .epp-reference-theme .exam-card{border-radius:11px!important}
+ .epp-reference-theme .exam-cover.bk-on{max-width:125px!important}
+ .epp-reference-theme .exam-meta{padding:6px 7px 2px!important}
+ .epp-reference-theme .exam-meta h3{font-size:10px!important;line-height:1.3!important;min-height:28px!important}
+ .epp-reference-theme .exam-actions{gap:5px!important;padding:6px 7px 8px!important}
+ .epp-reference-theme .exam-actions button{padding:6px 3px!important;font-size:9px!important}
+ .epp-reference-theme .epp-content-feature-grid{grid-template-columns:1fr!important;gap:9px}
+ .epp-reference-theme .epp-content-section-head{padding:9px 10px}
+ .epp-reference-theme .epp-content-section-head h2{font-size:13px}
+ .epp-reference-theme .epp-content-items{grid-template-columns:1fr!important;gap:6px;padding:8px}
+ .epp-reference-theme .epp-content-item{padding:7px}
+ .epp-reference-theme .epp-content-item>img,.epp-reference-theme .epp-content-item-icon{width:42px;height:50px}
+ .epp-reference-theme .epp-mobile-nav-spacer{display:block;height:8px}
+ .epp-reference-theme .epp-mobile-bottom-nav{position:fixed;z-index:70;left:8px;right:8px;bottom:calc(7px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;min-height:61px;padding:5px 6px;border:1px solid #c5ddff;border-radius:24px;background:rgba(255,255,255,.97);box-shadow:0 7px 26px #062e7860;backdrop-filter:blur(14px)}
+ .epp-reference-theme .epp-mobile-bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:49px;border-radius:17px;color:#16417f}
+ .epp-reference-theme .epp-mobile-bottom-nav button span{font-size:22px;line-height:1;font-weight:900}
+ .epp-reference-theme .epp-mobile-bottom-nav button b{font-size:9px;line-height:1.1}
+ .epp-reference-theme .epp-mobile-bottom-nav button.active{background:linear-gradient(140deg,#1680ff,#074dc7);color:#fff;box-shadow:0 4px 12px #0756c755}
+ .epp-reference-theme .site-footer{padding-bottom:20px!important}
+}
+
+.epp-reference-theme .epp-nav{grid-template-columns:repeat(7,minmax(0,1fr))}
+.epp-reference-theme .epp-offer-strip{display:flex;align-items:center;gap:16px;margin:12px auto;padding:12px 18px;border:1px solid #ffd47a;border-radius:15px;background:linear-gradient(105deg,#e83a27 0%,#ff9f18 24%,#082d80 25%,#0644ad 75%,#f6ae17 76%,#ffdf7b 100%);box-shadow:0 7px 18px #153c8b24;color:white;text-decoration:none}
+.epp-reference-theme .epp-offer-badge{flex:none;transform:rotate(-4deg);border:2px solid #fff;border-radius:8px;background:#e72f28;padding:8px 11px;font-size:11px;font-weight:1000;box-shadow:0 4px 10px #061a4b40}
+.epp-reference-theme .epp-offer-copy{display:grid;min-width:0;flex:1;gap:2px}
+.epp-reference-theme .epp-offer-copy strong{font-size:clamp(18px,2.3vw,30px);font-weight:1000;line-height:1.05;color:#ffe45f;text-shadow:0 2px 3px #071e57}
+.epp-reference-theme .epp-offer-copy small{font-size:11px;font-weight:700;color:#fff}
+.epp-reference-theme .epp-offer-cta{display:flex;align-items:center;gap:5px;flex:none;border-radius:24px;background:linear-gradient(180deg,#ffe76c,#ffb900);padding:10px 17px;color:#102e70;font-size:12px;font-weight:1000;box-shadow:0 4px 0 #b66c00}
+@media(max-width:767px){
+ .epp-reference-theme .epp-nav{grid-template-columns:none}
+ .epp-reference-theme .epp-offer-strip{gap:8px;margin:10px 12px;padding:9px;border-radius:12px}
+ .epp-reference-theme .epp-offer-badge{padding:6px 7px;font-size:8px}
+ .epp-reference-theme .epp-offer-copy strong{font-size:17px}
+ .epp-reference-theme .epp-offer-copy small{font-size:8px;line-height:1.3}
+ .epp-reference-theme .epp-offer-cta{padding:8px 9px;font-size:9px;white-space:nowrap}
+}
+
+.epp-reference-theme .epp-header-auth,.epp-reference-theme .epp-header-register{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 13px;border:1px solid #d7e4f8;border-radius:24px;background:#fff;color:#123e8d;font-size:12px;font-weight:900;white-space:nowrap;box-shadow:0 3px 9px #164a9a18}
+.epp-reference-theme .epp-header-auth svg{width:18px;height:18px}
+.epp-reference-theme .epp-header-register{border-color:#ffb35a;background:linear-gradient(120deg,#ff9c16,#f04a20);color:#fff}
+@media(max-width:767px){
+ .epp-reference-theme .epp-header-auth,.epp-reference-theme .epp-header-register{min-height:34px;padding:0 7px;gap:3px;font-size:9px;border-radius:18px}
+ .epp-reference-theme .epp-header-auth svg{width:15px;height:15px}
+ .epp-reference-theme .epp-updates-panel{max-height:175px}
+ .epp-reference-theme .epp-updates-head{padding:8px 10px;font-size:12px}
+ .epp-reference-theme .epp-updates-list{max-height:120px;padding:4px 8px}
+ .epp-reference-theme .epp-update-row{padding:6px 1px;gap:7px}
+ .epp-reference-theme .epp-update-row strong{font-size:10px}
+ .epp-reference-theme .epp-update-row small{font-size:9px}
+}
+
+@media(max-width:767px){
+ .epp-reference-theme .epp-popular .epp-exam-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .epp-reference-theme .epp-updates-panel{display:block!important;max-height:175px}
+ .epp-reference-theme .epp-updates-list{max-height:120px;overflow-y:auto}
+ .epp-reference-theme .epp-header-main{grid-template-columns:minmax(0,1fr) auto!important;gap:6px!important}
+ .epp-reference-theme .epp-brand{max-width:165px!important}
+ .epp-reference-theme .epp-brand-mark{width:32px!important;height:32px!important}
+ .epp-reference-theme .epp-brand-copy strong{font-size:17px!important}
+ .epp-reference-theme .epp-brand-copy small{font-size:7px!important}
+ .epp-reference-theme .epp-header-actions{gap:4px!important}
+ .epp-reference-theme .epp-header-icon{width:32px!important;height:32px!important}
+ .epp-reference-theme .epp-header-auth,.epp-reference-theme .epp-header-register{min-height:32px!important;padding:0 5px!important;font-size:8px!important}
+ .epp-reference-theme .epp-header-auth svg{width:13px!important;height:13px!important}
+ .epp-reference-theme .epp-mobile-bottom-nav{left:6px!important;right:6px!important;width:auto!important;box-sizing:border-box!important;grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ .epp-reference-theme .epp-mobile-bottom-nav button{min-width:0!important;width:100%!important;padding:0 1px!important}
+ .epp-reference-theme .epp-mobile-bottom-nav button b{font-size:8px!important}
+}
+
+/* Final narrow-screen containment and touch sizing */
+@media(max-width:767px){
+ html,body,#root{width:100%;max-width:100%;overflow-x:hidden}
+ .epp-reference-theme{width:100%;max-width:100%;overflow-x:clip}
+ .epp-reference-theme .epp-header-main,.epp-reference-theme .epp-nav,.epp-reference-theme .epp-hero-layout,.epp-reference-theme .epp-trust,.epp-reference-theme .epp-popular,.epp-reference-theme .epp-content-home{width:100%;max-width:100%!important;box-sizing:border-box}
+ .epp-reference-theme .epp-header-main{padding-left:9px!important;padding-right:9px!important}
+ .epp-reference-theme .epp-brand{max-width:126px!important}
+ .epp-reference-theme .epp-brand-mark{width:29px!important;height:29px!important}
+ .epp-reference-theme .epp-brand-copy strong{font-size:16px!important;letter-spacing:-.5px!important}
+ .epp-reference-theme .epp-brand-copy small{font-size:6.5px!important}
+ .epp-reference-theme .epp-header-actions{gap:3px!important}
+ .epp-reference-theme .epp-header-icon{width:29px!important;height:29px!important}
+ .epp-reference-theme .epp-header-auth,.epp-reference-theme .epp-header-register{min-height:29px!important;padding:0 4px!important;font-size:7px!important}
+ .epp-reference-theme .epp-search{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;padding-left:9px!important;padding-right:4px!important}
+ .epp-reference-theme .epp-search .input{width:0!important;min-width:0!important;flex:1 1 0!important;padding-left:6px!important;padding-right:4px!important;font-size:10px!important}
+ .epp-reference-theme .epp-search-submit{flex:none!important;padding:0 9px!important;font-size:9px!important}
+ .epp-reference-theme .epp-nav{width:100%!important;max-width:100%!important}
+ .epp-reference-theme .epp-hero-layout{padding-left:8px!important;padding-right:8px!important}
+ .epp-reference-theme .epp-hero-main,.epp-reference-theme .epp-hero-main>div{width:100%;max-width:100%;min-width:0}
+ .epp-reference-theme .epp-updates-head{gap:4px;padding:7px 8px;font-size:11px}
+ .epp-reference-theme .epp-updates-head>a{padding:4px 6px;font-size:9px}
+ .epp-reference-theme .epp-popular{padding-left:9px!important;padding-right:9px!important}
+ .epp-reference-theme .epp-section-bar{gap:6px}
+ .epp-reference-theme .epp-section-bar h2{font-size:15px}
+ .epp-reference-theme .epp-section-bar>button{padding:6px 7px;font-size:8px;white-space:nowrap}
+ .epp-reference-theme .epp-popular .epp-exam-grid{width:100%;max-width:100%;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px}
+ .epp-reference-theme .epp-exam-tile{width:100%;max-width:100%;min-width:0;overflow:hidden;padding:6px}
+ .epp-reference-theme .home-product-section{width:100%!important;max-width:100%!important;box-sizing:border-box!important;overflow:hidden;padding-left:9px!important;padding-right:9px!important}
+ .epp-reference-theme .home-product-section .grid{width:100%!important;max-width:100%!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+ .epp-reference-theme .exam-card{width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden!important}
+ .epp-reference-theme .exam-meta h3{overflow-wrap:anywhere}
+ .epp-reference-theme .epp-content-home{padding-left:9px!important;padding-right:9px!important}
+ .epp-reference-theme .epp-mobile-bottom-nav{left:5px!important;right:5px!important;width:calc(100% - 10px)!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;overflow:hidden}
+ .epp-reference-theme .epp-mobile-bottom-nav button{min-width:0!important;max-width:100%!important}
+ .epp-reference-theme .epp-mobile-bottom-nav button b{font-size:7px!important;white-space:nowrap}
+}
+.epp-reference-theme .epp-hide-desktop{display:none!important}
+@media(max-width:767px){.epp-reference-theme .epp-hide-desktop{display:initial!important}.epp-reference-theme .epp-hide-mobile{display:none!important}}
+@media(max-width:767px){.epp-reference-theme .epp-offer-strip.epp-hide-desktop{display:flex!important}.epp-reference-theme .epp-hide-desktop{display:block!important}}
+
+.epp-reference-theme .epp-offer-badge{display:flex;align-items:center;gap:5px}
+.epp-reference-theme .epp-offer-countdown{display:flex;align-items:center;gap:5px;flex:none}
+.epp-reference-theme .epp-offer-countdown b{display:grid;min-width:42px;gap:1px;place-items:center;border-radius:8px;background:#fff;padding:5px 6px;color:#10377e;box-shadow:0 3px 7px #071e5730}
+.epp-reference-theme .epp-offer-countdown b strong{font-size:18px;font-weight:1000;line-height:1}
+.epp-reference-theme .epp-offer-countdown b small{font-size:8px;font-weight:900}
+@media(max-width:767px){
+ .epp-reference-theme .epp-offer-countdown{gap:3px}
+ .epp-reference-theme .epp-offer-countdown b{min-width:25px;padding:4px 3px;border-radius:6px}
+ .epp-reference-theme .epp-offer-countdown b strong{font-size:11px}
+ .epp-reference-theme .epp-offer-countdown b small{font-size:6px}
+}
+
+/* Compact campaign slides on narrow phones while retaining the animated 3D book slide. */
+@media(max-width:767px){
+ .epp-reference-theme .epp-hero-main section.relative.isolate{min-height:280px!important;padding:16px 12px!important;border-radius:14px!important}
+ .epp-reference-theme .epp-hero-main section.relative.isolate>div.w-full{width:100%!important;max-width:100%!important}
+ .epp-reference-theme .epp-hero-main section.relative.isolate h2{font-size:26px!important;line-height:1.04!important}
+ .epp-reference-theme .epp-hero-main section.relative.isolate p{font-size:11px!important;line-height:1.4!important;margin-top:8px!important}
+ .epp-reference-theme .epp-hero-main section.relative.isolate .mt-4{display:none!important}
+ .epp-reference-theme .epp-hero-main section.relative.isolate button{margin-top:12px!important;padding:8px 15px!important;font-size:11px!important}
+ .epp-reference-theme .epp-hero-main section.relative.isolate:has(.b3d-scene){min-height:360px!important}
+ .epp-reference-theme .epp-hero-main .b3d-scene{height:145px!important}
+ .epp-reference-theme .epp-hero-main .b3d-wrap{scale:.68!important}
+ .epp-reference-theme .epp-hero-main .b3d-book{scale:.6!important}
+}
+@media(max-width:767px){.epp-reference-theme .epp-section-bar>div{flex:1;min-width:0}.epp-reference-theme .epp-section-bar h2{white-space:nowrap;font-size:15px}.epp-reference-theme .epp-section-bar p{display:none}}
+.epp-reference-theme .epp-home-bottom-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:1240px;margin:0 auto;padding:0 12px}
+.epp-reference-theme .epp-home-bottom-grid .epp-content-home{display:contents}
+.epp-reference-theme .epp-home-bottom-grid .epp-content-feature-grid,.epp-reference-theme .epp-home-bottom-grid .epp-content-section:not(.type-blog){grid-column:1/-1}
+.epp-reference-theme .epp-home-bottom-grid .type-blog{grid-column:1}
+.epp-reference-theme .epp-home-bottom-grid .epp-home-reviews{grid-column:2;min-width:0}
+@media(max-width:767px){.epp-reference-theme .epp-home-bottom-grid{grid-template-columns:minmax(0,1fr);gap:10px;padding:0 9px}.epp-reference-theme .epp-home-bottom-grid .epp-content-feature-grid,.epp-reference-theme .epp-home-bottom-grid .epp-content-section,.epp-reference-theme .epp-home-bottom-grid .type-blog,.epp-reference-theme .epp-home-bottom-grid .epp-home-reviews{grid-column:1}}
+
+@media(max-width:767px){
+ .epp-reference-theme .epp-hero-main section.relative.isolate h2{font-size:22px!important;line-height:1.08!important;max-width:100%;overflow-wrap:anywhere}
+ .epp-reference-theme .epp-hero-main section.relative.isolate h2 span{display:block;max-width:100%;overflow-wrap:anywhere}
+ .epp-reference-theme .epp-hero-main section.relative.isolate button{max-width:100%;white-space:normal}
+ .epp-reference-theme .epp-hero-main>div.relative>button[aria-label="Previous hero slide"],.epp-reference-theme .epp-hero-main>div.relative>button[aria-label="Next hero slide"]{display:none!important}
+}
+
+@media(max-width:767px){
+ .epp-reference-theme .epp-hero-main section.relative.isolate>div.w-full{max-width:310px!important}
+ .epp-reference-theme .epp-hero-main section.relative.isolate h2{font-size:19px!important;line-height:1.12!important;max-width:300px!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important}
+ .epp-reference-theme .epp-hero-main section.relative.isolate h2 span{max-width:300px!important;white-space:normal!important;overflow-wrap:anywhere!important}
+ .epp-reference-theme .epp-hero-main button[aria-label*="hero slide"]{display:none!important}
+ .epp-reference-theme .epp-section-bar>div>div{min-width:0;flex:1}
+ .epp-reference-theme .epp-section-bar h2{font-size:13px!important;white-space:nowrap!important}
+ .epp-reference-theme .epp-section-bar>button{padding:5px 6px!important;font-size:7px!important}
+}
+
+@media(max-width:767px){
+ html,body,#root{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;overflow-x:hidden!important}
+ .epp-reference-theme{width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:hidden!important}
+ .epp-reference-theme .epp-header-main{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"brand actions" "search search"!important;align-items:center!important;width:100%!important;min-width:0!important}
+ .epp-reference-theme .epp-brand{grid-area:brand!important;min-width:0!important}
+ .epp-reference-theme .epp-search{grid-area:search!important}
+ .epp-reference-theme .epp-header-actions{grid-area:actions!important;min-width:0!important}
+ .epp-reference-theme .home-product-section .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .epp-reference-theme .home-product-section .grid>*{width:100%!important;min-width:0!important;max-width:100%!important}
+ .epp-reference-theme .exam-card,.epp-reference-theme .exam-card>*{min-width:0!important;max-width:100%!important}
+ .epp-reference-theme .epp-popular .epp-exam-grid>*{min-width:0!important;max-width:100%!important}
+ .epp-reference-theme .epp-hide-desktop{display:none!important}
+ .epp-reference-theme .epp-hide-mobile{display:none!important}
+}
+
+@media(max-width:767px){
+ .epp-reference-theme .epp-hero-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+ .epp-reference-theme .epp-popular .epp-exam-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .epp-reference-theme .epp-popular .epp-exam-grid>*{min-width:0!important;width:100%!important;max-width:100%!important}
+ .epp-reference-theme .home-product-section .grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .epp-reference-theme .home-product-section .grid>*{min-width:0!important;width:100%!important;max-width:100%!important}
+ .epp-reference-theme .epp-mobile-bottom-nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;justify-items:stretch!important}
+ .epp-reference-theme .epp-mobile-bottom-nav button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important}
+ .epp-reference-theme .epp-mobile-bottom-nav button span{display:flex!important;align-items:center!important;justify-content:center!important}
+}
+
+/* Campaign hero contrast: keep primary message readable on deep-blue imagery. */
+.epp-reference-theme .epp-hero-main h2{color:#fff!important;text-shadow:0 2px 7px rgba(0,12,40,.55)}
+.epp-reference-theme .epp-hero-main h2 span{color:#ffe35a!important}
+.epp-reference-theme .epp-hero-main p{color:#fff!important;text-shadow:0 1px 4px rgba(0,12,40,.45)}
+
+@media(max-width:767px){
+ .epp-reference-theme .epp-hero-main section.relative.isolate>img{object-position:right center!important}
+ .epp-reference-theme .epp-hero-main section.relative.isolate>div.absolute.inset-0.-z-10{background:linear-gradient(90deg,rgba(6,22,56,.96) 0%,rgba(6,30,70,.84) 60%,rgba(6,30,70,.28) 100%)!important}
+}
