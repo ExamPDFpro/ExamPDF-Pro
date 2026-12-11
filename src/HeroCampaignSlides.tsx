@@ -9,16 +9,9 @@ function TrustPill({ children }: { children: ReactNode }) {
 }
 
 export function WbcsCampaignSlide() {
-  return <section className="relative isolate flex w-full min-w-0 max-w-full min-h-[330px] items-center overflow-hidden rounded-[22px] border border-white/30 bg-[#0a3977] px-5 py-8 shadow-[0_16px_38px_rgba(0,0,0,.24)] md:min-h-[390px] md:px-12">
-    <img src="./hero/wbcs-kolkata.svg" alt="" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover" />
-    <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#061b48]/95 via-[#073c7a]/82 to-[#073c7a]/10" />
-    <div className="w-full min-w-0" style={{width:"calc(100vw - 140px)",maxWidth:650}}>
-      <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-sky-100/40 bg-sky-100/15 px-3 py-1 text-xs font-extrabold uppercase tracking-[.14em] text-sky-100"><Trophy size={15}/> West Bengal Civil Services</div>
-      <h2 className="text-3xl font-black leading-[1.05] text-white md:text-[50px]">Dream Big.<br/><span className="text-amber-300">Prepare for WBCS.</span></h2>
-      <p className="mt-3 w-full min-w-0 max-w-full whitespace-normal text-sm font-semibold leading-6 text-blue-50 md:text-lg">WBCS and WBPSC PDFs for Prelims, Mains, syllabus and previous-year practice.</p>
-      <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold"><TrustPill><BookOpen size={14}/> Prelims &amp; Mains</TrustPill><TrustPill><FileCheck2 size={14}/> Previous Year</TrustPill><TrustPill><Target size={14}/> Mock Test</TrustPill></div>
-      <button onClick={goToBooks} className="mt-5 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#ffdf75] to-[#f5aa00] px-6 py-3 text-sm font-black text-[#08234f] shadow-[0_7px_0_#986000,0_14px_24px_rgba(0,0,0,.25)] transition hover:-translate-y-0.5">Explore WBCS PDFs <ArrowRight size={18}/></button>
-    </div>
+  return <section className="epp-reference-hero-slide relative isolate h-full min-h-0 w-full min-w-0 max-w-full overflow-hidden rounded-[16px] border border-white/40 bg-[#063d91] shadow-[0_12px_30px_rgba(0,35,100,.28)]">
+    <img src="/images/reference-hero.jpg" alt="Your Success Our Mission — Get the Best Study Material, Mock Tests and Previous Year Papers for West Bengal Exams." className="absolute inset-0 h-full w-full object-fill" fetchPriority="high"/>
+    <button type="button" onClick={goToBooks} aria-label="Start Your Preparation" className="absolute left-[8%] bottom-[9%] h-[22%] w-[39%] rounded-full bg-transparent"/>
   </section>;
 }
 

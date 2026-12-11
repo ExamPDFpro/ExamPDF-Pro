@@ -15,7 +15,7 @@ export default function HomepageOfferBanner({config={},visibility={}}:{config?:O
  const link=config.link||"#/section/offers";
  const className="epp-offer-strip mx-auto max-w-[1240px]"+(visibility.desktop===false?" epp-hide-desktop":"")+(visibility.mobile===false?" epp-hide-mobile":"");
  const title=config.title||(config.discount_pct?"Flat "+config.discount_pct+"% OFF":"Flat 70% OFF");
- return <a className={className} href={link}>
+ return <a className={className} href={link} onClick={e=>{if(link.startsWith("#/")){e.preventDefault();window.location.hash=link;window.location.reload();}}}>
   <span className="epp-offer-badge"><Gift size={14}/>{config.badge||"SPECIAL DISCOUNT"}</span>
   <span className="epp-offer-copy"><strong>{title}</strong><small>{config.subtitle||"Limited Time Offer — Prepare smarter for your next West Bengal exam."}</small></span>
   {target>0&&!expired&&<span className="epp-offer-countdown" aria-label={waiting?"Offer starts in":"Offer ends in"}>{days>0&&<b><strong>{days}</strong><small>Days</small></b>}<b><strong>{String(hours).padStart(2,"0")}</strong><small>Hrs</small></b><b><strong>{String(mins).padStart(2,"0")}</strong><small>Min</small></b><b><strong>{String(secs).padStart(2,"0")}</strong><small>Sec</small></b></span>}

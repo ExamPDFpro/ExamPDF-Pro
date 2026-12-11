@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { supabase } from './lib/supabase';
 import { PoliceCampaignSlide, IcdsCampaignSlide, ComboCampaignSlide } from './HeroCampaignSlides';
 type Slide={id:string;slide_type:string;title:string|null;subtitle:string|null;image_desktop_url:string|null;image_mobile_url:string|null;button_text:string|null;button_url:string|null;open_in_new_tab:boolean;seconds:number|null};
@@ -12,8 +13,10 @@ export default function HeroSlideshow({defaultHero,pdfBookHero}:{defaultHero:Rea
   {id:'__campaign-icds',slide_type:'icds_campaign',title:'ICDS & WBSSC',subtitle:'West Bengal state recruitment exams',image_desktop_url:null,image_mobile_url:null,button_text:null,button_url:null,open_in_new_tab:false,seconds:5},
   {id:'__campaign-combo',slide_type:'combo_campaign',title:'PDF Combo Offer',subtitle:'Exam preparation resources',image_desktop_url:null,image_mobile_url:null,button_text:null,button_url:null,open_in_new_tab:false,seconds:5}
  ];
- const missing=builtins.filter(b=>!slides.some(s=>s.slide_type===b.slide_type)).slice(0,Math.max(0,5-slides.length));
- const effectiveSlides=slides.length>=5?slides:[...slides,...missing];
+ const referenceSlide=slides.find(s=>s.slide_type==='new_design')||builtins[0];
+ const configuredSlides=slides.filter(s=>s.id!==referenceSlide.id);
+ const missing=builtins.filter(b=>b.slide_type!=='new_design'&&!configuredSlides.some(s=>s.slide_type===b.slide_type)).slice(0,Math.max(0,5-configuredSlides.length));
+ const effectiveSlides=[referenceSlide,...configuredSlides,...missing].slice(0,5);
  const count=effectiveSlides.length;
  const current=effectiveSlides[index];
  useEffect(()=>{setIndex(0);},[count]);
@@ -34,7 +37,7 @@ export default function HeroSlideshow({defaultHero,pdfBookHero}:{defaultHero:Rea
  </section>;
  return <div data-active-slide={active.slide_type} data-slide-index={index} onMouseEnter={()=>settings.pause_on_hover&&setPaused(true)} onMouseLeave={()=>setPaused(false)} className="relative">
   {content}
-  {count>1&&settings.show_arrows&&<><button type="button" aria-label="Previous hero slide" onClick={()=>go(-1)} className="absolute left-2 top-1/2 z-20 -translate-y-1/2 rounded-full border border-white/30 bg-black/35 px-3 py-2 text-xl text-white backdrop-blur md:left-4">‹</button><button type="button" aria-label="Next hero slide" onClick={()=>go(1)} className="absolute right-2 top-1/2 z-20 -translate-y-1/2 rounded-full border border-white/30 bg-black/35 px-3 py-2 text-xl text-white backdrop-blur md:right-4">›</button></>}
+  {count>1&&settings.show_arrows&&<><button type="button" aria-label="Previous hero slide" onClick={()=>go(-1)} className="absolute left-2 top-1/2 z-20 -translate-y-1/2 grid h-9 w-9 place-items-center rounded-full border border-white/50 bg-[#062b70]/65 text-white shadow-lg backdrop-blur md:left-4"><ChevronLeft size={22}/></button><button type="button" aria-label="Next hero slide" onClick={()=>go(1)} className="absolute right-2 top-1/2 z-20 -translate-y-1/2 grid h-9 w-9 place-items-center rounded-full border border-white/50 bg-[#062b70]/65 text-white shadow-lg backdrop-blur md:right-4"><ChevronRight size={22}/></button></>}
   {count>1&&settings.show_dots&&<div className="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 gap-2">{effectiveSlides.map((s,i)=><button key={s.id} type="button" aria-label={'Go to hero slide '+(i+1)} onClick={()=>setIndex(i)} className={'h-2.5 rounded-full border border-white/60 transition-all '+(i===index?'w-7 bg-gold':'w-2.5 bg-white/50')}/>)}</div>}
  </div>;
 }

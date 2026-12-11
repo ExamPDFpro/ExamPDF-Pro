@@ -2,6 +2,7 @@ export type PageItem = { id: string; label: string; group: 'quick' | 'support' |
 export const DEFAULT_PAGES: PageItem[] = [
   { id: 'about', label: 'About Us', group: 'quick', content: '', url: '', show: true },
   { id: 'help', label: 'Help Center', group: 'support', content: '', url: '', show: true },
+  { id: 'contact', label: 'Contact Us', group: 'support', content: '', url: '', show: true },
   { id: 'faq', label: 'FAQ', group: 'support', content: '', url: '', show: true },
   { id: 'terms', label: 'Terms & Conditions', group: 'legal', content: '', url: '', show: true },
   { id: 'privacy', label: 'Privacy Policy', group: 'legal', content: '', url: '', show: true },
