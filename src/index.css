@@ -687,3 +687,7 @@ header .input { min-height: 40px; border-radius: 14px; background: rgb(255 255 2
 
 /* When no real published content cards exist yet, keep student reviews full-width. */
 .epp-reference-theme .epp-home-bottom-grid:not(:has(.epp-content-section)) .epp-home-reviews{grid-column:1/-1!important}
+
+/* Clearly identify seeded sample content until the owner replaces it with real uploads. */
+.epp-demo-label{display:inline-flex;width:max-content;align-items:center;border-radius:999px;background:#fff1f2;color:#be123c;padding:2px 7px;font-size:9px;font-weight:800;letter-spacing:.04em}
+.epp-update-row em{display:inline-block;margin-left:5px;border-radius:999px;background:#fff1f2;color:#be123c;padding:1px 5px;font-size:8px;font-style:normal;font-weight:800}

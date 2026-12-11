@@ -1,4 +1,4 @@
-﻿import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Bell, BookOpen, ChevronRight, ClipboardCheck, FileText, Headphones, Heart, Home, Languages, Mail, Search, ShieldCheck, ShoppingCart, User, X } from "lucide-react";
 import { supabase, PRODUCT_COLS, pub, fnErr, type Product } from "./lib/supabase";
 import Preview from "./Preview";
@@ -60,7 +60,7 @@ export default function App() {
   }, []);
   useEffect(() => { (async () => {
     const [p, c, w, b, h] = await Promise.all([
-      supabase.from("pdf_products").select(PRODUCT_COLS).eq("is_published", true).eq("is_active", true).eq("is_demo", false).order("created_at", { ascending: false }),
+      supabase.from("pdf_products").select(PRODUCT_COLS).eq("is_published", true).eq("is_active", true).order("created_at", { ascending: false }),
       supabase.from("exam_categories").select("id,name,slug,image_url,sort_order,is_hidden").order("sort_order"),
       supabase.from("website_settings").select("*"), supabase.rpc("best_selling_products", { p_limit: 8 }), supabase.rpc("store_home")]);
     setProducts((p.data as any) || []); setCats(c.data || []); setStoreSections(Array.isArray(h.data)?h.data:[]);
@@ -139,7 +139,7 @@ export default function App() {
       <button type="button" onClick={() => { if (p.slug) { window.location.hash = "#/pdf/" + encodeURIComponent(p.slug); window.location.reload(); } else setModal({ t: "preview", p }); }} className="block w-full text-left">
         <div className="exam-cover bk-on relative aspect-[3/4] overflow-hidden" style={{ ["--bh" as any]: hue, background: `linear-gradient(155deg,hsl(${hue} 70% 42%),hsl(${hue} 65% 15%))` }}>
           <BookCover title={p.title} category={category} hue={hue} url={p.cover_url} ready={t("card.ready")} />
-          <span className="absolute right-2 top-2 z-[2] rounded-md bg-amber-300 px-2 py-0.5 text-[10px] font-black text-blue-950">{t("card.pdf")}</span>
+          <span className="absolute right-2 top-2 z-[2] rounded-md bg-amber-300 px-2 py-0.5 text-[10px] font-black text-blue-950">{t("card.pdf")}</span>{p.is_demo&&<span className="absolute left-2 top-2 z-[3] rounded-md bg-rose-600 px-2 py-0.5 text-[9px] font-black tracking-wide text-white">DEMO</span>}
           {T.likes_enabled !== false && <span role="button" tabIndex={0} aria-label={t("card.love")} onClick={(e) => { e.stopPropagation(); toggleLike(p.id); }} onKeyDown={(e) => { if (e.key === "Enter") { e.stopPropagation(); toggleLike(p.id); } }} className="absolute right-2 top-9 z-[3] flex cursor-pointer items-center gap-1 rounded-full bg-white/90 px-2 py-1 text-[11px] font-bold text-blue-900"><Heart size={13} className={myLikes.includes(p.id) ? "fill-red-500 text-red-500" : "text-blue-700"} />{likes[p.id] || 0}</span>}
         </div>
         <div className="exam-meta"><h3 className="line-clamp-2 min-h-[38px] text-[13px] font-semibold leading-5 sm:text-sm">{p.title}</h3>
@@ -159,7 +159,7 @@ export default function App() {
   const S = (id: string, tkey: Key, list: Product[]) => Sec(dyn("sec." + id, cfg.titles?.[id] || en[tkey], tkey), cfg.limits?.[id] ? list.slice(0, cfg.limits[id]) : list, cfg.descs?.[id] ? dyn("secdesc." + id, cfg.descs[id]) : undefined, ({best:"best_selling",featured:"featured",latest:"latest",offers:"offers"} as any)[id]);
   const secMap: Record<string, any> = { featured: S("featured", "sec.featured", prods.filter((p) => p.is_featured).sort((a, b) => (a.featured_order || 0) - (b.featured_order || 0))), latest: S("latest", "sec.latest", prods.slice(0, 4)), best: S("best", "sec.best", bestP), offers: S("offers", "sec.offers", offers) };
   const secOrder = [...["best", "featured", "latest", "offers"].filter((x) => !(cfg.order || []).includes(x)), ...(cfg.order || [])].filter((id: string, i: number, a: string[]) => secMap[id] && a.indexOf(id) === i && !(cfg.hidden || []).includes(id));
-  const homeSections = storeSections.length ? storeSections.map((s:any)=>{const items=(s.items||[]).filter((x:any)=>!x.is_demo).map((x:any)=>({...x,selling_price:x.price,original_price:x.original_price||0,cover_url:x.cover_url,is_featured:false,featured_order:0,description:"",category_id:null} as Product));return Sec(s.title,items,s.subtitle,s.key);}) : secOrder.map((id:string)=><div key={id}>{secMap[id]}</div>);
+  const homeSections = storeSections.length ? storeSections.map((s:any)=>{const items=(s.items||[]).map((x:any)=>({...x,selling_price:x.price,original_price:x.original_price||0,cover_url:x.cover_url,is_featured:false,featured_order:0,description:"",category_id:null} as Product));return Sec(s.title,items,s.subtitle,s.key);}) : secOrder.map((id:string)=><div key={id}>{secMap[id]}</div>);
   const m = modal, pp = m?.p ? prods.find((x) => x.id === m.p!.id) || m.p : undefined;
   const routePdf = routeSlug ? prods.find((x) => x.slug === routeSlug) || routeProduct || undefined : undefined;
   useEffect(() => { if(!routeSlug){setRouteProduct(null);return;}if(!loaded)return;if(prods.some(x=>x.slug===routeSlug)){setRouteProduct(null);return;}let live=true;supabase.from("pdf_products").select(PRODUCT_COLS).eq("slug",routeSlug).eq("is_published",true).eq("is_active",true).eq("is_demo",false).maybeSingle().then(({data}:any)=>{if(live)setRouteProduct(data||null);});return()=>{live=false;};},[routeSlug,prods,loaded]);
