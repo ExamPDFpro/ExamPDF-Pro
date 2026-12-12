@@ -1394,3 +1394,111 @@ header .input { min-height: 40px; border-radius: 14px; background: rgb(255 255 2
  .epp-reference-theme .epp-hero-main .b3d-book{scale:.36!important}
  .epp-reference-theme .epp-hero-main .b3d-fl{display:none!important}
 }
+
+/* Approved reference: full-width Live Exam Notifications module (phase 1 / section 03). */
+.epp-reference-theme .epp-live-exams{width:calc(100% - 32px);max-width:1240px;margin:14px auto 8px;border:2px solid #d5e2f2;border-radius:30px;background:#fff;overflow:hidden;box-shadow:0 5px 18px #0c347b12;color:#061c62}
+.epp-reference-theme .epp-live-exams-head{position:relative;display:flex;align-items:center;gap:24px;min-height:190px;padding:18px 34px;background:linear-gradient(110deg,#087cf4 0%,#0739b2 47%,#0758d7 100%);color:#fff;overflow:hidden}
+.epp-reference-theme .epp-live-exams-head:before{content:"";position:absolute;inset:auto -4% -70px -3%;height:100px;background:#ffca27;transform:rotate(-2deg);opacity:.95}
+.epp-reference-theme .epp-live-megaphone{position:relative;z-index:1;display:grid;place-items:center;flex:none;width:190px;height:140px;color:#fff}
+.epp-reference-theme .epp-live-megaphone svg{width:145px;height:145px;stroke-width:1.8;filter:drop-shadow(3px 5px 2px #061f5b80)}
+.epp-reference-theme .epp-live-title{position:relative;z-index:1;min-width:0;flex:1}
+.epp-reference-theme .epp-live-title h2{font-size:clamp(28px,4.2vw,62px);font-weight:950;line-height:1.02;letter-spacing:-1.6px;color:#fff}
+.epp-reference-theme .epp-live-title h2 span{color:#ffed00}
+.epp-reference-theme .epp-live-title p{margin-top:12px;font-size:clamp(17px,2.4vw,34px);font-style:italic;color:#fff}
+.epp-reference-theme .epp-live-pill{position:relative;z-index:1;display:flex;align-items:center;gap:12px;flex:none;border-radius:22px;background:#ed142b;padding:17px 26px;font-size:clamp(18px,2.3vw,32px);font-weight:900;box-shadow:0 5px 12px #061d5b35}
+.epp-reference-theme .epp-live-pill i{width:17px;height:17px;border-radius:50%;background:#fff}
+.epp-reference-theme .epp-live-rows{padding:10px 22px 8px}
+.epp-reference-theme .epp-live-row{display:grid;grid-template-columns:180px 3px minmax(0,1fr) 260px 64px;align-items:center;gap:26px;min-height:145px;padding:12px 8px;border-bottom:2px solid #e1eaf6;color:#071c60;text-decoration:none;transition:background .15s ease}
+.epp-reference-theme .epp-live-row:last-child{border-bottom:0}
+.epp-reference-theme .epp-live-row:hover{background:#f4f8ff}
+.epp-reference-theme .epp-live-exam-mark{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;width:176px;height:120px;border-radius:22px;background:linear-gradient(145deg,#126be6,#092e91);color:#fff;overflow:hidden}
+.epp-reference-theme .epp-live-exam-mark svg{width:58px;height:58px;stroke-width:1.8}
+.epp-reference-theme .epp-live-exam-mark b{max-width:95%;font-size:clamp(13px,1.5vw,25px);font-weight:950;text-align:center;line-height:1.05}
+.epp-reference-theme .epp-live-exam-mark img{width:100%;height:100%;object-fit:contain;padding:8px;background:#fff}
+.epp-reference-theme .epp-live-divider{width:3px;height:100px;background:#8fb7e7}
+.epp-reference-theme .epp-live-copy{display:grid;grid-template-columns:max-content max-content;align-items:center;justify-content:start;column-gap:18px;row-gap:5px;min-width:0}
+.epp-reference-theme .epp-live-copy>strong{grid-column:1;grid-row:1;font-size:clamp(23px,3.3vw,48px);font-weight:950;line-height:1.08;letter-spacing:-.8px}
+.epp-reference-theme .epp-live-status{grid-column:2;grid-row:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:30px;padding:9px 18px;color:#fff;font-size:clamp(13px,1.7vw,25px);font-weight:900;white-space:nowrap}
+.epp-reference-theme .epp-live-status.important{background:#e91b4b}
+.epp-reference-theme .epp-live-status.new{background:#0aae39}
+.epp-reference-theme .epp-live-status.soon{background:#f07808}
+.epp-reference-theme .epp-live-status.update{background:#0874e8}
+.epp-reference-theme .epp-live-copy em{grid-column:1/-1;grid-row:2;font-size:clamp(16px,2.4vw,34px);font-style:italic;line-height:1.15;color:#061747}
+.epp-reference-theme .epp-live-demo{grid-column:1/-1;grid-row:3;width:max-content;border-radius:20px;background:#fff0f1;padding:2px 8px;color:#b4233c;font-size:10px;font-weight:900}
+.epp-reference-theme .epp-live-date{display:flex;align-items:center;justify-content:center;gap:12px;min-width:0;border-radius:35px;background:linear-gradient(100deg,#e5f3ff,#cce6ff);padding:17px 16px;color:#062e86;font-size:clamp(15px,2vw,28px);font-weight:800;white-space:nowrap}
+.epp-reference-theme .epp-live-date svg{width:38px;height:38px;flex:none;stroke-width:2.5}
+.epp-reference-theme .epp-live-arrow{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#073c9e;color:#fff}
+.epp-reference-theme .epp-live-arrow svg{width:38px;height:38px;stroke-width:4}
+.epp-reference-theme .epp-live-empty{display:flex;min-height:180px;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#45699f;text-align:center}
+.epp-reference-theme .epp-live-empty svg{width:34px;height:34px}
+.epp-reference-theme .epp-live-empty strong{font-size:18px}
+.epp-reference-theme .epp-live-empty span{font-size:13px}
+.epp-reference-theme .epp-live-subscribe{display:grid;grid-template-columns:145px minmax(0,1fr) minmax(300px,36%);align-items:center;gap:20px;min-height:150px;margin:12px 0 0;padding:14px 18px 14px 34px;border:2px solid #b5d8ff;border-radius:26px;background:linear-gradient(100deg,#d6eaff,#eef7ff 55%,#d4eaff);color:#071d63}
+.epp-reference-theme .epp-live-subscribe-icon{width:105px;height:105px;stroke-width:1.8}
+.epp-reference-theme .epp-live-subscribe>div{display:grid;gap:5px;border-right:3px solid #2a70d6;padding-right:20px}
+.epp-reference-theme .epp-live-subscribe>div strong{font-size:clamp(23px,3vw,42px);font-weight:950;line-height:1.1}
+.epp-reference-theme .epp-live-subscribe>div span{font-size:clamp(14px,2vw,27px);font-style:italic}
+.epp-reference-theme .epp-live-subscribe-btn{display:flex;align-items:center;justify-content:center;gap:14px;min-height:100px;border:0;border-radius:60px;background:linear-gradient(100deg,#087df2,#062e9d);padding:12px 22px;color:#fff;font-size:clamp(17px,2.2vw,31px);font-weight:900;box-shadow:0 5px 12px #063b9d30}
+.epp-reference-theme .epp-live-subscribe-btn svg{width:38px;height:38px;flex:none}
+.epp-reference-theme .epp-live-subscribe-btn:disabled{opacity:.65}
+@media(max-width:767px){
+ .epp-reference-theme .epp-live-exams{width:calc(100% - 16px);margin:10px auto 7px;border-radius:16px;border-width:1px}
+ .epp-reference-theme .epp-live-exams-head{min-height:78px;gap:8px;padding:8px 10px}
+ .epp-reference-theme .epp-live-megaphone{width:54px;height:58px}
+ .epp-reference-theme .epp-live-megaphone svg{width:52px;height:52px}
+ .epp-reference-theme .epp-live-title h2{font-size:clamp(15px,4.3vw,23px);letter-spacing:-.5px}
+ .epp-reference-theme .epp-live-title p{margin-top:4px;font-size:clamp(9px,2.5vw,13px)}
+ .epp-reference-theme .epp-live-pill{gap:5px;border-radius:14px;padding:6px 8px;font-size:11px}
+ .epp-reference-theme .epp-live-pill i{width:7px;height:7px}
+ .epp-reference-theme .epp-live-rows{padding:4px 7px}
+ .epp-reference-theme .epp-live-row{grid-template-columns:56px 2px minmax(0,1fr) 92px 24px;gap:6px;min-height:72px;padding:6px 2px}
+ .epp-reference-theme .epp-live-exam-mark{width:54px;height:52px;border-radius:9px;gap:1px}
+ .epp-reference-theme .epp-live-exam-mark svg{width:25px;height:25px}
+ .epp-reference-theme .epp-live-exam-mark b{font-size:8px}
+ .epp-reference-theme .epp-live-divider{height:43px;width:2px}
+ .epp-reference-theme .epp-live-copy{grid-template-columns:minmax(0,1fr);gap:2px}
+ .epp-reference-theme .epp-live-copy>strong{grid-column:1;grid-row:1;font-size:clamp(10px,3vw,14px);letter-spacing:-.2px;line-height:1.1}
+ .epp-reference-theme .epp-live-status{grid-column:1;grid-row:2;justify-self:start;gap:3px;padding:2px 6px;font-size:8px}
+ .epp-reference-theme .epp-live-copy em{grid-column:1;grid-row:3;font-size:clamp(8px,2.4vw,11px);line-height:1.1}
+ .epp-reference-theme .epp-live-demo{grid-column:1;grid-row:4;font-size:6px}
+ .epp-reference-theme .epp-live-date{gap:3px;border-radius:14px;padding:5px 3px;font-size:clamp(7px,2.1vw,9px);white-space:normal;text-align:center}
+ .epp-reference-theme .epp-live-date svg{width:14px;height:14px}
+ .epp-reference-theme .epp-live-arrow{width:23px;height:23px}
+ .epp-reference-theme .epp-live-arrow svg{width:15px;height:15px;stroke-width:3}
+ .epp-reference-theme .epp-live-empty{min-height:110px}
+ .epp-reference-theme .epp-live-empty strong{font-size:12px}
+ .epp-reference-theme .epp-live-empty span{font-size:10px}
+ .epp-reference-theme .epp-live-subscribe{grid-template-columns:42px minmax(0,1fr);gap:7px;min-height:68px;margin-top:6px;padding:7px 8px;border-radius:13px}
+ .epp-reference-theme .epp-live-subscribe-icon{width:36px;height:36px}
+ .epp-reference-theme .epp-live-subscribe>div{gap:2px;border-right:0;padding-right:0}
+ .epp-reference-theme .epp-live-subscribe>div strong{font-size:clamp(12px,3.5vw,16px)}
+ .epp-reference-theme .epp-live-subscribe>div span{font-size:clamp(8px,2.3vw,10px)}
+ .epp-reference-theme .epp-live-subscribe-btn{grid-column:1/-1;min-height:36px;border-radius:24px;padding:5px 9px;font-size:11px}
+ .epp-reference-theme .epp-live-subscribe-btn svg{width:17px;height:17px}
+}
+@media(max-width:360px){
+ .epp-reference-theme .epp-live-row{grid-template-columns:48px 2px minmax(0,1fr) 78px 21px;gap:4px}
+ .epp-reference-theme .epp-live-exam-mark{width:47px;height:48px}
+ .epp-reference-theme .epp-live-date{font-size:7px}
+ .epp-reference-theme .epp-live-copy>strong{font-size:9px}
+}
+
+/* Keep long exam names inside their own column; date and arrow never overlap. */
+.epp-reference-theme .epp-live-row{grid-template-columns:180px 3px minmax(0,1fr) 245px 58px;gap:16px}
+.epp-reference-theme .epp-live-copy{grid-template-columns:minmax(0,1fr) max-content;width:100%;min-width:0}
+.epp-reference-theme .epp-live-copy>strong{min-width:0;max-width:100%;overflow-wrap:anywhere;font-size:clamp(21px,2.7vw,40px)}
+.epp-reference-theme .epp-live-status{max-width:100%;padding:8px 13px;font-size:clamp(12px,1.45vw,21px)}
+.epp-reference-theme .epp-live-date{padding:14px 10px;font-size:clamp(14px,1.75vw,24px)}
+.epp-reference-theme .epp-live-date svg{width:31px;height:31px}
+.epp-reference-theme .epp-live-arrow{width:56px;height:56px}
+.epp-reference-theme .epp-live-arrow svg{width:32px;height:32px}
+@media(max-width:767px){
+ .epp-reference-theme .epp-live-row{grid-template-columns:56px 2px minmax(0,1fr) 92px 24px;gap:6px}
+ .epp-reference-theme .epp-live-copy{grid-template-columns:minmax(0,1fr);width:100%}
+ .epp-reference-theme .epp-live-copy>strong{font-size:clamp(10px,3vw,14px)}
+ .epp-reference-theme .epp-live-status{font-size:8px;padding:2px 6px}
+ .epp-reference-theme .epp-live-date{padding:5px 3px;font-size:clamp(7px,2.1vw,9px)}
+ .epp-reference-theme .epp-live-date svg{width:14px;height:14px}
+ .epp-reference-theme .epp-live-arrow{width:23px;height:23px}
+ .epp-reference-theme .epp-live-arrow svg{width:15px;height:15px}
+}

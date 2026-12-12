@@ -269,8 +269,9 @@ export default function App() {
             pdfBookHero={<PdfBookCampaignSlide book={site.book}/>}
           />
         </div>
-        <ExamUpdatesPanel visibility={H.section_devices?.exam_updates}/>
       </div>
+
+      <ExamUpdatesPanel visibility={H.section_devices?.exam_updates} say={say}/>
 
       <div className="epp-trust mx-auto flex max-w-[1100px] flex-wrap justify-center gap-2 px-4 pt-2">{(site.trust?.items || ["100% Exam Focused","Updated Content","Instant Download","Affordable Price"]).map((x: string, i: number) => [x, i] as const).filter(([x]) => x).map(([x, i]) => <span key={i}>{dyn("trust." + i, x, ("trust." + (i + 1)) as Key)}</span>)}</div>
       <section id="secs" className={"epp-popular mx-auto max-w-[1240px] px-3 pt-4"+(H.section_devices?.popular_exams?.desktop===false?" epp-hide-desktop":"")+(H.section_devices?.popular_exams?.mobile===false?" epp-hide-mobile":"")}>
