@@ -401,3 +401,4 @@ export default function FinalFrontend() {
     <PhonePasswordRecovery/>
   </div>;
 }
+// Keeps the approved storefront data presentation fixes in sync with production.
