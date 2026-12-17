@@ -101,9 +101,9 @@ export default function FinalFrontend() {
     return {
       id:p.id, featured:!!p.is_featured||featuredOrder.has(p.id), tag:cat?.name || p.exam_name || "PDF",
       sub:[p.language,p.edition].filter(Boolean).join(" Ã‚Â· ") || p.format || "PDF eBook",
-      t:p.title, s:p.language ? "(" + p.language + ")" : "",
+      t:String(p.title||"PDF").replace(/[_-]+/g," ").replace(/\s+/g," ").trim(), s:p.language ? "(" + p.language + ")" : "",
       c1:pair[0],c2:pair[1],
-      r:rating?.count ? Number((rating.sum/rating.count).toFixed(1)) : 0,
+      r:rating?.count ? Number((rating.sum/rating.count).toFixed(1)) : "New",
       n:rating?.count ? String(rating.count) : "",
       p:Number(p.selling_price),o:Number(p.original_price),cover:p.cover_url || "",slug:p.slug || ""
     };
@@ -239,6 +239,8 @@ export default function FinalFrontend() {
     };
     fillNews("#tab-ex",data.updates||[],"NEW");
     fillNews("#tab-bl",data.blogs||[],"BLOG");
+    const ticker=doc.querySelector("#utick");
+    if(ticker){ticker.replaceChildren();const rows=[...(data.updates||[]),...(data.blogs||[])];if(rows.length){rows.slice(0,8).forEach((item:any)=>{const li=doc.createElement("li");const a=doc.createElement("a");a.textContent=item.t||"Exam update";a.href=item.url||"#news";li.append(a);ticker.append(li);});}else{const li=doc.createElement("li");li.textContent="No new exam updates right now.";ticker.append(li);}}
     doc.querySelector("#featured .view")?.setAttribute("data-section","featured");
     doc.querySelector("#latest .view")?.setAttribute("data-section","latest");
     const contentRows=data.contentItems||[];
@@ -297,7 +299,7 @@ export default function FinalFrontend() {
       data.reviews.forEach((r:any)=>{
         const card=doc.createElement("div");card.className="review";
         const avatar=doc.createElement("div");avatar.className="avatar";avatar.textContent=String(r.author||"S").trim().charAt(0).toUpperCase();
-        const stars=doc.createElement("div");stars.className="rate";stars.style.justifyContent="center";stars.textContent="?".repeat(Math.max(0,Math.min(5,r.rating)));
+        const stars=doc.createElement("div");stars.className="rate";stars.style.justifyContent="center";stars.textContent="\u2605".repeat(Math.max(0,Math.min(5,r.rating)));
         const quote=doc.createElement("q");quote.textContent=r.comment;
         const author=doc.createElement("b");author.textContent=r.author;
         card.append(avatar,stars,quote,author);reviewSlider.append(card);
