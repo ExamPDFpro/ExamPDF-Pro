@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import FinalFrontend from "./FinalFrontend";
 import { Bell, BookOpen, ChevronRight, ClipboardCheck, FileText, Headphones, Heart, Home, Languages, Mail, Menu, Search, ShieldCheck, ShoppingCart, User, X } from "lucide-react";
 import { supabase, PRODUCT_COLS, pub, fnErr, type Product } from "./lib/supabase";
 import Preview from "./Preview";
@@ -42,7 +43,7 @@ const DEFAULT_CATS = [
 const FONTS: Record<string, string> = { sans: "ui-sans-serif, system-ui, sans-serif", serif: 'Georgia, "Times New Roman", serif', mono: "ui-monospace, Menlo, Consolas, monospace" };
 type Modal = { t: "preview" | "cart" | "checkout" | "auth" | "account" | "review" | "page" | "affiliate"; page?: any; p?: Product; existing?: { id: string; total: number } } | null;
 
-export default function App() {
+function LegacyApp() {
   if (window.location.hash === "#admin") return <Suspense fallback={null}><Admin /></Suspense>;
   if (window.location.hash === "#affiliate") return <Suspense fallback={null}><AffiliateDashboard /></Suspense>;
   const [user, setUser] = useState<any>(null), [products, setProducts] = useState<Product[]>([]), [cats, setCats] = useState<any[]>([]);
@@ -367,4 +368,12 @@ export default function App() {
       {toast && <div className="fixed bottom-24 left-1/2 z-[95] -translate-x-1/2 w-max max-w-[92vw] rounded-2xl text-center text-sm bg-gold lg:bottom-4 px-4 py-2 font-semibold text-navy shadow-xl">{toast}</div>}
     </div>
   );
+}
+
+
+export default function App(){
+  const [route,setRoute]=useState(window.location.hash);
+  useEffect(()=>{const update=()=>setRoute(window.location.hash);window.addEventListener("hashchange",update);return()=>window.removeEventListener("hashchange",update);},[]);
+  const legacy = route==="#admin"||route==="#affiliate"||/^#\/(pdf|section|content|category|page|search)\//.test(route);
+  return legacy ? <LegacyApp/> : <FinalFrontend/>;
 }
