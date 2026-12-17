@@ -1100,13 +1100,13 @@ const BOOKS = [
  {id:'icds',tag:'ICDS',sub:'Supervisor Guide',t:'ICDS Supervisor Guide (WBPSC)',c1:'#7a1d5a',c2:'#e5533d',r:4.7,n:'900+',p:249,o:499},
  {id:'tet',tag:'TET',sub:'Practice Set',t:'WB Primary TET Practice Set',c1:'#9a4a00',c2:'#ffa12c',r:4.7,n:'1k+',p:149,o:299}
 ];
-const get = id => BOOKS.find(b => b.id === id);
+const get = id => BOOKS.find(b => b.id === id || b.slug === id) || {id:"",tag:"Not published",sub:"No matching PDF",t:"No matching published PDF yet",c1:"#123f9b",c2:"#2384f2",r:"New",n:"",p:0,o:0};
 const cover = d => `<div class="cover" style="--c1:${d.c1};--c2:${d.c2}"><i>${d.tag}</i><strong>${d.sub}</strong><em>ExamPDF Pro</em></div>`;
 
-$('#feat').innerHTML = BOOKS.slice(0, 4).map(b => `<article class="pcard"><div class="book">${cover(b)}</div><div><h3>${b.t}</h3>${b.s ? `<p class="sub">${b.s}</p>` : ''}<div class="rate">${star}<b>${b.r}</b><span>(${b.n})</span></div><div class="price"><b>${rup(b.p)}</b><s>${rup(b.o)}</s></div><button class="btn sm">Buy Now</button></div></article>`).join('');
+$('#feat').innerHTML = BOOKS.slice(0, 4).map(b => `<article class="pcard"><div class="book">${cover(b)}</div><div><h3>${b.t}</h3>${b.s ? `<p class="sub">${b.s}</p>` : ''}<div class="rate">${star}<b>${b.r}</b>${b.n ? `<span>(${b.n})</span>` : `<span class="rating-new">New</span>`}</div><div class="price"><b>${rup(b.p)}</b><s>${rup(b.o)}</s></div><button class="btn sm">Buy Now</button></div></article>`).join('');
 window.EP = {BOOKS, get, cover, rup, star, RM, $, $$};
 $('#tilt').innerHTML = cover({tag:'Dream',sub:'Big...',c1:'#0a1f6e',c2:'#1d4fd0'});
-$('#minis').innerHTML = ['wbcs','police','madh','hs','ntpc'].map(i => `<div>${cover(get(i))}</div>`).join('');
+$('#minis').innerHTML = BOOKS.slice(0, 5).map(b => `<div>${cover(b)}</div>`).join('');
 
 /* ---------- reveal (mask reveal) ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .15});
@@ -2289,3 +2289,5 @@ setInterval(() => {
 </script>
 
 </body></html>
+
+[executed on device: DESKTOP-R4EIOQN (cf93d148-b2db-4986-bccf-1bb149071bbe)]
