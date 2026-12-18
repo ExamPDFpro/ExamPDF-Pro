@@ -133,9 +133,6 @@ export default function FinalFrontend() {
     if (!raw || !loaded) return;
     window.__EPP_INITIAL_DATA = initialData;
     let html = raw;
-    html = html.replace(/window\.EP_CONFIG\s*=\s*\{[\s\S]*?\n\};/,
-      "window.EP_CONFIG = window.parent.__EPP_INITIAL_DATA ? { updates: [...(window.parent.__EPP_INITIAL_DATA.updates || []), ...(window.parent.__EPP_INITIAL_DATA.blogs || [])], social: window.parent.__EPP_INITIAL_DATA.social || {}, whatsappNumber: String(window.parent.__EPP_INITIAL_DATA.contact?.phone || '').replace(/\\D/g,'') } : { updates: [], social: {} };");
-    html = html.replace(/const BOOKS\s*=\s*(\[[\s\S]*?\n\]);/, () => "const BOOKS = (() => { const d = window.parent.__EPP_INITIAL_DATA || {}; return [...(d.featuredBooks || []), ...(d.books || []).filter(b => !b.featured)]; })();");
     html = html.replace("const get = id => BOOKS.find(b => b.id === id);", "const get = id => BOOKS.find(b => b.id === id) || BOOKS[0];");
     setSrcDoc(html);
   },[raw,loaded,initialData]);
@@ -203,6 +200,7 @@ export default function FinalFrontend() {
     const win=doc.defaultView as any;if(win){win.EP_saved=new Set(saved);try{win.localStorage.setItem("ep_saved",JSON.stringify(saved));}catch{}}
     doc.querySelectorAll("[data-save]").forEach((b:any)=>b.setAttribute("aria-pressed",String(saved.includes(b.getAttribute("data-save")||""))));
     const badge=doc.querySelector("#cc");if(badge)badge.textContent=String(cart.length);
+    return; // exact approved design: no live data replaces the demo content
     // Populate the approved static design with live Supabase data.
     const data=initialData;
     const examGrid=doc.querySelector("#exams > .exams");
@@ -401,4 +399,3 @@ export default function FinalFrontend() {
     <PhonePasswordRecovery/>
   </div>;
 }
-// Keeps the approved storefront data presentation fixes in sync with production.

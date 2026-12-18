@@ -40,13 +40,15 @@ Deno.serve(async (req: Request) => {
     if (rateCountError) throw rateCountError;
     if ((count || 0) > 5) return json({ ok: false, error: "Too many registration attempts. Please try again later." }, 429);
 
+    // Phone accounts sign in with an internal email derived from the number, so no SMS provider is needed.
+    const loginEmail = email || (phone.replace(/\D/g, "") + "@phone.exampdfpro.com");
     const input: Record<string, unknown> = {
       password,
-      email: email || undefined,
+      email: loginEmail,
       phone: phone || undefined,
-      email_confirm: !!email,
+      email_confirm: true,
       phone_confirm: !!phone,
-      user_metadata: { registration_source: "exampdfpro-new-frontend" },
+      user_metadata: { registration_source: "exampdfpro-new-frontend", phone: phone || undefined },
     };
     const { data, error } = await admin.auth.admin.createUser(input as any);
     if (error) {

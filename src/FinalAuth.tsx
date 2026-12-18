@@ -46,7 +46,7 @@ export default function FinalAuth({onClose,onDone,initialMode="login"}:{onClose:
         const created=await supabase.functions.invoke("register-user",{body});
         if(created.error||!created.data?.ok)throw new Error(created.data?.error||created.error?.message||"Registration is not ready yet. Please try again later.");
       }
-      const credentials=isMail?{email:identifier.trim().toLowerCase(),password}:{phone:normalizePhone(identifier),password};
+      const credentials=isMail?{email:identifier.trim().toLowerCase(),password}:{email:normalizePhone(identifier).replace(/\D/g,"")+"@phone.exampdfpro.com",password};
       const {error}=await supabase.auth.signInWithPassword(credentials);
       if(error)throw error;
       onDone();
