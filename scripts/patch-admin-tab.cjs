@@ -1,0 +1,15 @@
+const fs = require("fs");
+const f = "src/Admin.tsx";
+let s = fs.readFileSync(f, "utf8");
+const must = (c, m) => { if (!c) throw new Error("ANCHOR: " + m); };
+const imp = /import AdminPages from ['"]\.\/AdminPages['"];?/.exec(s);
+must(imp, "import AdminPages");
+s = s.replace(imp[0], imp[0] + "\nimport AdminFrontend from './AdminFrontend';");
+const t1 = "['homepage_ui','ad.tab.homepage_ui',Smartphone],";
+must(s.includes(t1), "tabs"); s = s.replace(t1, t1 + "['frontend_text','Frontend Text',Palette],");
+const t2 = "design:'homepage',";
+must(s.includes(t2), "permKey"); s = s.replace(t2, t2 + "frontend_text:'homepage',");
+const t3 = "{tab==='social'&&";
+must(s.includes(t3), "render"); s = s.replace(t3, `{tab==='frontend_text'&&<fieldset disabled={!canDo('homepage','edit')} className="contents"><AdminFrontend settings={settings} setSettings={setSettings} saveSettings={saveSettings} saving={saving}/></fieldset>}\n` + t3);
+fs.writeFileSync(f, s);
+console.log("PATCHED Admin.tsx");

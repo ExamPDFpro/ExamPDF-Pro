@@ -8,6 +8,7 @@ import { Account } from "./Account";
 import PasswordRecovery from "./PasswordRecovery";
 import PhonePasswordRecovery from "./PhonePasswordRecovery";
 import { captureRef } from "./lib/affiliate";
+import { applyOverlay, normUrl } from "./finalOverlay";
 
 type Category = { id: string; name: string; slug?: string; description?: string; image_url?: string; sort_order?: number };
 type Modal = "auth" | "account" | "cart" | "checkout" | "preview" | null;
@@ -36,6 +37,7 @@ export default function FinalFrontend() {
   const [selected, setSelected] = useState<Product | null>(null);
   const [pendingCheckout, setPendingCheckout] = useState(false);
   const [toast, setToast] = useState("");
+  const [pageId, setPageId] = useState("");
   const [loaded, setLoaded] = useState(false);
 
   const say = useCallback((message: string) => { setToast(message); window.setTimeout(() => setToast(""), 2800); }, []);
@@ -52,7 +54,7 @@ export default function FinalFrontend() {
         supabase.from("exam_categories").select("id,name,slug,description,image_url,sort_order,is_hidden").eq("is_hidden",false).order("sort_order"),
         supabase.from("website_settings").select("key,value"),
         supabase.from("content_items").select("id,type_key,title,slug,summary,body,file_url,external_url,cover_url,exam_name,tags,published_at,sort_order,is_featured,is_demo,status").eq("status","published").eq("is_demo",false).order("published_at",{ascending:false}),
-        supabase.from("reviews").select("product_id,rating,author_name,comment,created_at").eq("status","published").limit(1000),
+        supabase.from("reviews").select("product_id,rating,author_name,comment,created_at").eq("status","published").limit(300),
         supabase.from("hero_slides").select("id,slide_type,title,subtitle,image_desktop_url,image_mobile_url,button_text,button_url,open_in_new_tab,position,is_active,seconds,starts_at,ends_at").eq("is_active",true).order("position"),
         supabase.from("store_sections").select("key,title,subtitle,mode,source,home_limit,is_visible,home_order,view_all_label").order("home_order"),
         supabase.from("product_placements").select("product_id,section_key,position").in("section_key",["featured","latest","offers","combo"]).order("position")
@@ -104,7 +106,7 @@ export default function FinalFrontend() {
       t:String(p.title||"PDF").replace(/[_-]+/g," ").replace(/\s+/g," ").trim(), s:p.language ? "(" + p.language + ")" : "",
       c1:pair[0],c2:pair[1],
       r:rating?.count ? Number((rating.sum/rating.count).toFixed(1)) : "New",
-      n:rating?.count ? String(rating.count) : "",
+      n:rating?.count ? String(rating.count) : "0",
       p:Number(p.selling_price),o:Number(p.original_price),cover:p.cover_url || "",slug:p.slug || ""
     };
   }),[products,categoryById,reviewStats,featuredOrder]);
@@ -125,6 +127,11 @@ export default function FinalFrontend() {
     blogs:blogs.map(x=>({t:x.title,d:x.published_at?new Date(x.published_at).toLocaleDateString("en-IN"):"",url:x.external_url||"",c:"b",x:x.summary||"",tag:x.exam_name||"Blog"})),
     offerEndAt:offer.end_at||null,offerVisible:!!offer.visible&&!!offer.end_at&&new Date(offer.end_at).getTime()>Date.now(),offerTitle:offer.title||"Special Offers",offerDiscount:Number(offer.discount_pct||0),
     brand:settings.brand||{},contact:settings.contact||{},social:settings.social||{},
+    comboProduct:products.find(p=>p.product_type==="combo"&&!p.is_demo)||null,
+    latestIds:latestBooks.map((x:any)=>x.id),
+    cfg:{updates:updates.slice(0,8).map(x=>({t:x.title,d:x.published_at?new Date(x.published_at).toLocaleDateString("en-IN"):"",url:x.external_url||"",c:""})),
+      whatsappNumber:String((settings.social?.whatsapp||"").replace(/\D/g,"")||(settings.contact?.phone||"").replace(/\D/g,"")),
+      social:Object.fromEntries(["youtube","telegram","whatsapp","facebook","linkedin"].map(x=>[x,normUrl(settings.social?.[x])]))},
     contentItems:publicContent.map(x=>({id:x.id,type_key:x.type_key,title:x.title,slug:x.slug||"",summary:x.summary||"",file_url:x.file_url||"",external_url:x.external_url||"",exam_name:x.exam_name||"",published_at:x.published_at||""})),
     contentTypes:[...new Set(publicContent.map(x=>x.type_key))]
   }),[books,featuredBooks,latestBooks,activeHeroSlides,storeSections,categories,updates,blogs,offer,settings,publicContent,reviews]);
@@ -134,6 +141,11 @@ export default function FinalFrontend() {
     window.__EPP_INITIAL_DATA = initialData;
     let html = raw;
     html = html.replace("const get = id => BOOKS.find(b => b.id === id);", "const get = id => BOOKS.find(b => b.id === id) || BOOKS[0];");
+    html = html.replace(/const BOOKS\s*=\s*(\[[\s\S]*?\n\]);/, (_m, demo) => "const BOOKS = (d => { const r = [...(((window.parent||{}).__EPP_INITIAL_DATA||{}).books||[])].sort((a,b)=>(b.featured?1:0)-(a.featured?1:0)); return [...r, ...d.slice(Math.min(r.length,d.length))]; })(" + demo + ");");
+    html = html.replace("['ntpc', 'cgl', 'life', 'prelim', 'icds', 'tet'].map(get)", "(()=>{const has=id=>BOOKS.some(b=>b.id===id);const L=(((window.parent||{}).__EPP_INITIAL_DATA||{}).latestIds||[]).filter(has);for(const id of ['ntpc','cgl','life','prelim','icds','tet'])if(L.length<6&&has(id)&&!L.includes(id))L.push(id);return L})().map(get)");
+    html = html.replace("const end = Date.now() + ((2 * 24 + 12) * 3600 + 45 * 60 + 30) * 1000", "const end = (((window.parent||{}).__EPP_INITIAL_DATA||{}).offerEndAt ? new Date(((window.parent||{}).__EPP_INITIAL_DATA||{}).offerEndAt).getTime() : Date.now() + ((2 * 24 + 12) * 3600 + 45 * 60 + 30) * 1000)");
+    { const at = html.indexOf("window.EP_CONFIG"); const close = at > -1 ? html.indexOf("</script>", at) : -1;
+      if (close > -1) html = html.slice(0, close + 9) + "<script>(function(){var P=((window.parent||{}).__EPP_INITIAL_DATA||{}).cfg||{},c=window.EP_CONFIG;if(!c)return;if(P.updates&&P.updates.length)c.updates=P.updates;if(P.whatsappNumber)c.whatsappNumber=P.whatsappNumber;if(P.social)for(var k in P.social)if(P.social[k])c.social[k]=P.social[k];})();</script>" + html.slice(close + 9); }
     setSrcDoc(html);
   },[raw,loaded,initialData]);
 
@@ -200,158 +212,8 @@ export default function FinalFrontend() {
     const win=doc.defaultView as any;if(win){win.EP_saved=new Set(saved);try{win.localStorage.setItem("ep_saved",JSON.stringify(saved));}catch{}}
     doc.querySelectorAll("[data-save]").forEach((b:any)=>b.setAttribute("aria-pressed",String(saved.includes(b.getAttribute("data-save")||""))));
     const badge=doc.querySelector("#cc");if(badge)badge.textContent=String(cart.length);
-    return; // exact approved design: no live data replaces the demo content
-    // Populate the approved static design with live Supabase data.
-    const data=initialData;
-    const examGrid=doc.querySelector("#exams > .exams");
-    const extraGrid=doc.querySelector("#exmore .exams");
-    const makeExam=(c:any)=>{
-      const b=doc.createElement("button");b.type="button";b.className="exam";b.dataset.f=c.name;b.dataset.slug=c.slug||c.id;
-      b.style.setProperty("--a","#123f9b");b.style.setProperty("--b","#2384f2");
-      const i=doc.createElement("i");i.textContent=String(c.name||"EX").split(/\s+/).map((x:string)=>x[0]).join("").slice(0,4).toUpperCase();
-      const span=doc.createElement("span"),strong=doc.createElement("b"),small=doc.createElement("small");
-      strong.textContent=c.name;small.textContent=c.description||"Browse related PDFs";span.append(strong,small);b.append(i,span);return b;
-    };
-    if(examGrid&&data.categories.length)examGrid.replaceChildren(...data.categories.slice(0,5).map(makeExam));
-    if(extraGrid&&data.categories.length)extraGrid.replaceChildren(...data.categories.slice(5).map(makeExam));
-
-    doc.querySelectorAll("#feat .pcard").forEach((card:any)=>{
-      const id=String(card.id||"").replace(/^p-/,"");
-      const p=products.find(x=>x.id===id);
-      if(p?.cover_url){const box=card.querySelector(".cover");if(box){box.replaceChildren();const img=doc.createElement("img");img.src=p.cover_url;img.alt=p.title;img.loading="lazy";img.style.width="100%";img.style.height="100%";img.style.objectFit="contain";box.append(img);}}
-    });
-    doc.querySelectorAll("#ring .cover").forEach((box:any,i:number)=>{
-      const p=latestProducts[i];if(p?.cover_url){box.replaceChildren();const img=doc.createElement("img");img.src=p.cover_url;img.alt=p.title;img.loading="lazy";img.style.width="100%";img.style.height="100%";img.style.objectFit="contain";box.append(img);}
-    });
-
-    const sectionVisible=(key:string)=>{const row=data.storeSections.find((x:any)=>x.key===key);return !row||row.is_visible!==false;};
-    const fillNews=(selector:string,items:any[],badge:string)=>{
-      const ul=doc.querySelector(selector);if(!ul)return;
-      ul.replaceChildren();
-      items.forEach((item:any)=>{
-        const li=doc.createElement("li");li.dataset.t=item.t;li.dataset.d=item.d;li.dataset.tag=item.tag||badge;li.dataset.x=item.x||"";li.dataset.url=item.url||"";
-        const span=doc.createElement("span"),mark=doc.createElement("i"),time=doc.createElement("time");
-        mark.className=badge==="BLOG"?"new b":"new";mark.textContent=badge;span.append(mark,doc.createTextNode(item.t||""));
-        time.textContent=item.d||"";li.append(span,time);ul.append(li);
-      });
-    };
-    fillNews("#tab-ex",data.updates||[],"NEW");
-    fillNews("#tab-bl",data.blogs||[],"BLOG");
-    const ticker=doc.querySelector("#utick");
-    if(ticker){ticker.replaceChildren();const rows=[...(data.updates||[]),...(data.blogs||[])];if(rows.length){rows.slice(0,8).forEach((item:any)=>{const li=doc.createElement("li");const a=doc.createElement("a");a.textContent=item.t||"Exam update";a.href=item.url||"#news";li.append(a);ticker.append(li);});}else{const li=doc.createElement("li");li.textContent="No new exam updates right now.";ticker.append(li);}}
-    doc.querySelector("#featured .view")?.setAttribute("data-section","featured");
-    doc.querySelector("#latest .view")?.setAttribute("data-section","latest");
-    const contentRows=data.contentItems||[];
-    const findContent=(key:string)=>contentRows.filter((x:any)=>String(x.type_key||"").toLowerCase().replace(/[- ]/g,"_").includes(key));
-    const resources:[string,string,number][]=[["question_bank","question_bank",0],["previous_papers","previous",1],["syllabus","syllabus",2]];
-    const tileNodes=doc.querySelectorAll("#tools .tile");
-    resources.forEach(([sectionKey,match,index])=>{
-      const rows=findContent(match);
-      const tile=tileNodes[index] as HTMLElement|undefined;
-      if(!tile)return;
-      if(!rows.length||!sectionVisible(sectionKey)){tile.remove();return;}
-      const config=data.storeSections.find((x:any)=>x.key===sectionKey);
-      const heading=tile.querySelector("h3"),summary=tile.querySelector("p"),button=tile.querySelector("button");
-      if(heading)heading.textContent=config?.title||rows[0].title;
-      if(summary)summary.textContent=rows[0].summary||rows[0].title;
-      if(button){button.textContent=config?.view_all_label||"View All";button.setAttribute("data-content",sectionKey);}
-    });
-    const mockRows=findContent("mock");
-    const mockPanel=doc.querySelector("#mock .mock");
-    if(mockPanel){
-      if(!mockRows.length||!sectionVisible("mock_tests"))(mockPanel as HTMLElement).hidden=true;
-      else{
-        const list=mockPanel.querySelector("ul");if(list){list.replaceChildren();mockRows.slice(0,5).forEach((x:any)=>{const li=doc.createElement("li");li.textContent=x.title;list.append(li);});}
-        const start=mockPanel.querySelector("[data-quiz]");if(start)start.setAttribute("data-content","mock_tests");
-      }
-    }
-    const comboProduct=products.find(p=>p.product_type==="combo"&&!p.is_demo);
-    const comboPanel=doc.querySelector("#mock .combo");
-    if(comboPanel){
-      if(!comboProduct||!sectionVisible("combo"))(comboPanel as HTMLElement).hidden=true;
-      else{
-        const heading=comboPanel.querySelector("h2"),desc=comboPanel.querySelector("p"),price=comboPanel.querySelector(".cprice"),button=comboPanel.querySelector("[data-add]");
-        if(heading)heading.textContent=comboProduct.title;
-        if(desc)desc.textContent=comboProduct.description||"Combo preparation pack";
-        if(price)price.textContent="?"+comboProduct.selling_price;
-        if(button)button.setAttribute("data-add",comboProduct.id);
-      }
-    }
-    const featureView=doc.querySelector("#featured .view");if(featureView)featureView.addEventListener("click",()=>window.parent.postMessage({source:"epp-final-frame",type:"section",key:"featured"},"*"));
-    const latestView=doc.querySelector("#latest .view");if(latestView)latestView.addEventListener("click",()=>window.parent.postMessage({source:"epp-final-frame",type:"section",key:"latest"},"*"));
-    const offerTitle=doc.querySelector("#offers .pane h2");
-    const offerText=doc.querySelector("#offers .pane p");
-    if(offerTitle&&data.offerTitle)offerTitle.textContent=data.offerTitle+(data.offerDiscount>0?" - "+data.offerDiscount+"% OFF":"");
-    if(offerText)offerText.textContent=data.offerEndAt?"Limited time offer":"Current offer";
-    const offerSection=doc.querySelector("#offers");if(offerSection&&!data.offerVisible)(offerSection as HTMLElement).hidden=true;
-
-    const hide=(selector:string)=>{const el=doc.querySelector(selector);if(el)(el as HTMLElement).hidden=true;};
-    const newsPanel=doc.querySelector("#news .panel");
-    const reviewPanel=doc.querySelector("#news .rv-wrap");
-    if(!data.updates.length&&!data.blogs.length&&newsPanel)(newsPanel as HTMLElement).hidden=true;
-    if(!data.reviews.length&&reviewPanel)(reviewPanel as HTMLElement).hidden=true;
-    if(!data.reviews.length&&!data.updates.length&&!data.blogs.length)hide("#news");
-    const reviewSlider=doc.querySelector("#slider");
-    if(reviewSlider){
-      reviewSlider.replaceChildren();
-      data.reviews.forEach((r:any)=>{
-        const card=doc.createElement("div");card.className="review";
-        const avatar=doc.createElement("div");avatar.className="avatar";avatar.textContent=String(r.author||"S").trim().charAt(0).toUpperCase();
-        const stars=doc.createElement("div");stars.className="rate";stars.style.justifyContent="center";stars.textContent="\u2605".repeat(Math.max(0,Math.min(5,r.rating)));
-        const quote=doc.createElement("q");quote.textContent=r.comment;
-        const author=doc.createElement("b");author.textContent=r.author;
-        card.append(avatar,stars,quote,author);reviewSlider.append(card);
-      });
-    }
-    const avatarStrip=doc.querySelector(".avs");if(avatarStrip){avatarStrip.replaceChildren();const label=doc.createElement("em");label.textContent=data.reviews.length+" published student reviews";avatarStrip.append(label);}
-    if(!data.contentTypes.some((x:string)=>/mock/i.test(x)))hide("#mock .mock");
-    if(!data.contentTypes.some((x:string)=>/question|previous|syllabus|study_material/i.test(x)))hide("#tools");
-    if(!data.featuredBooks.length||!sectionVisible("featured"))hide("#featured");
-    if(!data.latestBooks.length||!sectionVisible("latest"))hide("#latest");
-    if(!sectionVisible("offers")||!data.offerVisible)hide("#offers");
-    if(!data.contentTypes.some((x:string)=>/mock/i.test(x))&&!products.some(p=>p.product_type==="combo"&&!p.is_demo))hide("#mock");
-    if(!products.length){["#featured","#latest"].forEach(hide);}
-    if(!sectionVisible("combo")||!products.some(p=>p.product_type==="combo"&&!p.is_demo))hide("#mock .combo");
-    if(!sectionVisible("mock_tests"))hide("#mock .mock");
-    const tiles=doc.querySelectorAll("#tools .tile");
-    [["question_bank",0],["previous_papers",1],["syllabus",2]].forEach(([key,index]:any)=>{if(!sectionVisible(key))tiles[index]?.remove();});
-    if(!doc.querySelector("#tools .tile"))hide("#tools");
-    const slides=data.heroSlides||[];
-    if(slides.length){
-      const banner=doc.querySelector("#banner") as HTMLElement|null;
-      if(banner){
-        let index=0;
-        const showSlide=(n:number)=>{
-          index=(n+slides.length)%slides.length;const slide=slides[index];
-          const mobile=doc.defaultView?.matchMedia("(max-width:640px)").matches;
-          const image=(mobile&&slide.image_mobile_url)||slide.image_desktop_url||slide.image_mobile_url;
-          banner.style.backgroundImage="linear-gradient(90deg,rgba(4,20,68,.35),rgba(4,20,68,.05)),url("+JSON.stringify(image)+")";
-          banner.style.backgroundSize="cover";banner.style.backgroundPosition="center";
-          let layer=doc.querySelector("#epp-admin-hero-copy") as HTMLElement|null;
-          if(!layer){layer=doc.createElement("div");layer.id="epp-admin-hero-copy";layer.style.cssText="position:absolute;z-index:8;left:5%;bottom:12%;max-width:58%;color:white;text-shadow:0 2px 10px #00143d";banner.append(layer);}
-          layer.replaceChildren();
-          if(slide.title){const h=doc.createElement("h2");h.textContent=slide.title;h.style.cssText="font-size:clamp(20px,4vw,42px);font-weight:900;line-height:1.05";layer.append(h);}
-          if(slide.subtitle){const p=doc.createElement("p");p.textContent=slide.subtitle;p.style.cssText="margin-top:8px;font-size:clamp(12px,1.6vw,18px)";layer.append(p);}
-          if(slide.button_text&&slide.button_url){const a=doc.createElement("a");a.textContent=slide.button_text;a.href=slide.button_url;a.style.cssText="display:inline-block;margin-top:12px;padding:9px 16px;border-radius:24px;background:#ffca28;color:#08235d;font-weight:800;text-decoration:none";if(slide.open_in_new_tab){a.target="_blank";a.rel="noopener noreferrer";}layer.append(a);}
-        };
-        showSlide(0);
-        if(slides.length>1){
-          const controls=doc.createElement("div");controls.style.cssText="position:absolute;z-index:10;right:16px;bottom:12px;display:flex;gap:7px;align-items:center";
-          const prev=doc.createElement("button"),next=doc.createElement("button"),dots=doc.createElement("span");
-          [prev,next].forEach(b=>{b.type="button";b.style.cssText="border:0;border-radius:50%;width:30px;height:30px;background:#073b9b;color:white;font-size:18px;cursor:pointer";});
-          prev.textContent="<";next.textContent=">";dots.style.cssText="display:flex;gap:5px";
-          const drawDots=()=>{dots.replaceChildren();slides.forEach((_,i)=>{const d=doc.createElement("button");d.type="button";d.style.cssText="width:8px;height:8px;border:0;border-radius:50%;background:"+(i===index?"#ffd34e":"#ffffff99");d.addEventListener("click",()=>showSlide(i));dots.append(d);});};
-          prev.addEventListener("click",()=>{showSlide(index-1);drawDots();});next.addEventListener("click",()=>{showSlide(index+1);drawDots();});
-          controls.append(prev,dots,next);banner.append(controls);drawDots();
-          const delay=Number(settings.hero_slider?.seconds||slides[index].seconds||5);
-          doc.defaultView?.setInterval(()=>{showSlide(index+1);drawDots();},Math.max(1,delay)*1000);
-        }
-      }
-    }
-    const logo=doc.querySelector(".logo span b");if(logo&&settings.brand?.title)logo.textContent=settings.brand.title;
-    const subtitle=doc.querySelector(".logo span small");if(subtitle&&settings.brand?.tagline)subtitle.textContent=settings.brand.tagline;
-    const cc=doc.querySelector("#cc");if(cc)cc.textContent=String(cart.length);
-  },[initialData,products,settings.brand,cart.length]);
+    applyOverlay(doc,initialData,settings,send);
+  },[initialData,settings,products,cart.length,saved]);
 
   useEffect(()=>{
     const onMessage=(event:MessageEvent)=>{
@@ -361,6 +223,7 @@ export default function FinalFrontend() {
       else if(type==="preview")openPreview(String(id||""));
       else if(type==="cart")setModal("cart");
       else if(type==="save"){const pid=String(id||"");if(pid){const active=!!event.data.saved;setSaved(s=>active?(s.includes(pid)?s:[...s,pid]):s.filter(x=>x!==pid));}}
+      else if(type==="page")setPageId(String(event.data.id||""));
       else if(type==="affiliate"){window.location.hash="#affiliate";window.location.reload();}
       else if(type==="account"){setAuthMode("login");setModal(user?"account":"auth");}
       else if(type==="register"){setAuthMode("signup");setModal("auth");}
@@ -389,6 +252,7 @@ export default function FinalFrontend() {
   if(!loaded||!srcDoc)return <div className="grid min-h-screen place-items-center bg-[#eef5ff] text-[#0a1f6e]"><div className="text-center"><div className="mx-auto mb-3 h-10 w-10 animate-spin rounded-full border-4 border-blue-200 border-t-blue-700"/><b>Loading ExamPDF ProÃ¢â‚¬Â¦</b></div></div>;
   return <div className="relative min-h-screen bg-white">
     <iframe ref={frame} title="ExamPDF Pro final frontend" srcDoc={srcDoc} onLoad={onFrameLoad} className="block h-screen min-h-[600px] w-full border-0"/>
+    {pageId&&(()=>{const pg=(settings.pages?.items||[]).find((x:any)=>x.id===pageId);return pg?<div className="fixed inset-0 z-[110] grid place-items-center bg-black/60 p-4" onClick={()=>setPageId("")}><div className="max-h-[85vh] w-full max-w-2xl overflow-auto rounded-2xl bg-white p-6 text-[#0a1f6e]" onClick={e=>e.stopPropagation()}><div className="mb-3 flex items-center justify-between"><h2 className="text-xl font-black">{pg.label}</h2><button className="text-2xl leading-none" onClick={()=>setPageId("")} aria-label="Close">&times;</button></div><div className="whitespace-pre-wrap text-sm leading-relaxed text-slate-700">{pg.content}</div></div></div>:null;})()}
     {toast&&<div className="fixed bottom-5 left-1/2 z-[120] -translate-x-1/2 rounded-xl bg-[#092a78] px-4 py-2 text-sm font-semibold text-white shadow-xl">{toast}</div>}
     {modal==="auth"&&<FinalAuth initialMode={authMode} onClose={()=>{setModal(null);setPendingCheckout(false);}} onDone={authDone}/>}
     {modal==="account"&&user&&<Account user={user} say={say} onClose={()=>setModal(null)} onPay={()=>setModal("checkout")}/>}
