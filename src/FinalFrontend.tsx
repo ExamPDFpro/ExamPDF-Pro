@@ -8,7 +8,7 @@ import { Account } from "./Account";
 import PasswordRecovery from "./PasswordRecovery";
 import PhonePasswordRecovery from "./PhonePasswordRecovery";
 import { captureRef } from "./lib/affiliate";
-import { applyOverlay, normUrl } from "./finalOverlay";
+import { applyOverlay, normUrl, COVER_FN } from "./finalOverlay";
 
 type Category = { id: string; name: string; slug?: string; description?: string; image_url?: string; sort_order?: number };
 type Modal = "auth" | "account" | "cart" | "checkout" | "preview" | null;
@@ -129,6 +129,7 @@ export default function FinalFrontend() {
     brand:settings.brand||{},contact:settings.contact||{},social:settings.social||{},
     comboProduct:products.find(p=>p.product_type==="combo"&&!p.is_demo)||null,
     latestIds:latestBooks.map((x:any)=>x.id),
+    dailyQs:((settings.frontend_text?.daily_questions)||[]).map((q:any)=>({q:String(q?.q||"").trim(),o:(q?.o||[]).map((v:any)=>String(v||"").trim()).filter(Boolean),a:Number(q?.a)||0,e:String(q?.e||"").trim()})).filter((q:any)=>q.q&&q.o.length>=2&&q.a>=0&&q.a<q.o.length),
     cfg:{updates:updates.slice(0,8).map(x=>({t:x.title,d:x.published_at?new Date(x.published_at).toLocaleDateString("en-IN"):"",url:x.external_url||"",c:""})),
       whatsappNumber:String((settings.social?.whatsapp||"").replace(/\D/g,"")||(settings.contact?.phone||"").replace(/\D/g,"")),
       social:Object.fromEntries(["youtube","telegram","whatsapp","facebook","linkedin"].map(x=>[x,normUrl(settings.social?.[x])]))},
@@ -141,6 +142,8 @@ export default function FinalFrontend() {
     window.__EPP_INITIAL_DATA = initialData;
     let html = raw;
     html = html.replace("const get = id => BOOKS.find(b => b.id === id);", "const get = id => BOOKS.find(b => b.id === id) || BOOKS[0];");
+    html = html.replace(/const cover = d => `[^`]*`;/, () => COVER_FN);
+    html = html.replace(/const QS = (\[[\s\S]*?\n\]);/, (_m, demo) => "const QS = (((window.parent||{}).__EPP_INITIAL_DATA||{}).dailyQs||[]).length ? ((window.parent||{}).__EPP_INITIAL_DATA).dailyQs : " + demo + ";");
     html = html.replace(/const BOOKS\s*=\s*(\[[\s\S]*?\n\]);/, (_m, demo) => "const BOOKS = (d => { const r = [...(((window.parent||{}).__EPP_INITIAL_DATA||{}).books||[])].sort((a,b)=>(b.featured?1:0)-(a.featured?1:0)); return [...r, ...d.slice(Math.min(r.length,d.length))]; })(" + demo + ");");
     html = html.replace("['ntpc', 'cgl', 'life', 'prelim', 'icds', 'tet'].map(get)", "(()=>{const has=id=>BOOKS.some(b=>b.id===id);const L=(((window.parent||{}).__EPP_INITIAL_DATA||{}).latestIds||[]).filter(has);for(const id of ['ntpc','cgl','life','prelim','icds','tet'])if(L.length<6&&has(id)&&!L.includes(id))L.push(id);return L})().map(get)");
     html = html.replace("const end = Date.now() + ((2 * 24 + 12) * 3600 + 45 * 60 + 30) * 1000", "const end = (((window.parent||{}).__EPP_INITIAL_DATA||{}).offerEndAt ? new Date(((window.parent||{}).__EPP_INITIAL_DATA||{}).offerEndAt).getTime() : Date.now() + ((2 * 24 + 12) * 3600 + 45 * 60 + 30) * 1000)");
